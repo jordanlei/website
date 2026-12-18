@@ -19,12 +19,9 @@ const materials = [
     :rail="researchRail"
   >
     <header class="wrap intro">
-      <p class="meta">
-        Research
-      </p>
-      <h1>{{ researchAtlas.lede }}</h1>
+      <h1>{{ researchAtlas.title }}</h1>
       <p class="frame">
-        {{ researchAtlas.frame }}
+        {{ researchAtlas.question }}
       </p>
     </header>
     <section class="wrap cards">

@@ -8,52 +8,59 @@ const activeRegion = ref('DMPFC')
 
 <template>
   <figure class="neural-figure">
-    <header>
-      <p>Neural recording session</p>
-      <h3>Four-in-a-Row with simultaneous neural recording</h3>
-    </header>
-    <section class="recording">
-      <video
-        controls
-        preload="metadata"
-        playsinline
-      >
-        <source
-          src="/videos/research/4IARwithneurons.mp4"
-          type="video/mp4"
+    <div class="panel">
+      <header>
+        <h3>Four-in-a-Row with simultaneous neural recording</h3>
+      </header>
+      <section class="recording">
+        <video
+          controls
+          preload="metadata"
+          playsinline
         >
-        Your browser does not support embedded video.
-      </video>
-    </section>
-    <div class="plot-head">
-      <p>Neural model comparison</p>
-      <h3>Tree search explains more neural variance</h3>
-      <span>Each dot is one neuron; points above the diagonal favor Tree Search.</span>
+          <source
+            src="/videos/research/4IARwithneurons.mp4"
+            type="video/mp4"
+          >
+          Your browser does not support embedded video.
+        </video>
+      </section>
     </div>
-    <div
-      class="region-tabs"
-      aria-label="Brain area"
-    >
-      <button
-        v-for="region in regions"
-        :key="region"
-        :class="{ active: activeRegion === region }"
-        type="button"
-        @click="activeRegion = region"
+    <div class="panel">
+      <div class="plot-head">
+        <h3>Tree search explains more neural variance</h3>
+        <span>Each dot is one neuron; points above the diagonal favor Tree Search.</span>
+      </div>
+      <div
+        class="region-tabs"
+        aria-label="Brain area"
       >
-        {{ region }}
-      </button>
+        <button
+          v-for="region in regions"
+          :key="region"
+          :class="{ active: activeRegion === region }"
+          type="button"
+          @click="activeRegion = region"
+        >
+          {{ region }}
+        </button>
+      </div>
+      <NeuralScatter
+        :region="activeRegion"
+        :animate="false"
+      />
+      <figcaption>Per-neuron firing-rate fits after the computer’s move.</figcaption>
     </div>
-    <NeuralScatter
-      :region="activeRegion"
-      :animate="false"
-    />
-    <figcaption>Per-neuron firing-rate fits after the computer’s move.</figcaption>
   </figure>
 </template>
 
 <style scoped>
 .neural-figure {
+  /* Two panels of equal standing: the recording and the model comparison, side by side when wide. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(24px, 3vw, 40px);
+  align-items: start;
   margin: 0;
   padding: var(--research-panel-pad, 1.1rem);
   background: var(--research-panel-bg, #fff);
@@ -65,7 +72,7 @@ header p,
 .plot-head p {
   margin: 0 0 .25rem;
   color: var(--signal-magenta);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-meta, .74rem);
   font-weight: 500;
   letter-spacing: 0;
@@ -90,9 +97,7 @@ header span,
 }
 
 .plot-head {
-  margin-top: 1rem;
-  padding-top: .9rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 0;
 }
 
 .plot-head h3 {
@@ -146,5 +151,9 @@ figcaption {
   width: 100%;
   margin-top: .45rem;
   background: var(--color);
+}
+@media (max-width: 960px) {
+  .neural-figure { grid-template-columns: 1fr; }
+  .plot-head { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 }
 </style>

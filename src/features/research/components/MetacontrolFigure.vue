@@ -11,8 +11,7 @@ function x(value) { return 180 + (value / 0.055) * 278 }
 <template>
   <figure class="metacontrol-figure">
     <header>
-      <p>Model comparison at λ = 0.005</p>
-      <h3>The learned controller had lower regret</h3>
+      <h3>The learned controller had lower regret (λ = 0.005)</h3>
       <span>Each row compares the metacontroller with one stopping rule.</span>
     </header>
     <svg
@@ -92,6 +91,13 @@ function x(value) { return 180 + (value / 0.055) * 278 }
 
 <style scoped>
 .metacontrol-figure {
+  /* One chart: its title and note sit beside it when wide, so the chart keeps a sensible size. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  grid-template-areas: "head chart" "cap chart";
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(24px, 3vw, 40px);
+  align-items: start;
   margin: 0;
   padding: var(--research-panel-pad, 1.1rem);
   background: var(--research-panel-bg, #fff);
@@ -102,7 +108,7 @@ function x(value) { return 180 + (value / 0.055) * 278 }
 header p {
   margin: 0 0 .25rem;
   color: var(--signal-magenta);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-meta, .74rem);
   font-weight: 500;
   letter-spacing: 0;
@@ -128,6 +134,8 @@ header span {
 svg {
   display: block;
   width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
   height: auto;
   margin-top: .55rem;
 }
@@ -164,9 +172,9 @@ circle {
 .tick,
 .axis-label {
   fill: var(--subtitle);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-axis, 13px);
-  font-weight: 700;
+  font-weight: 500;
   text-anchor: middle;
 }
 
@@ -185,5 +193,12 @@ figcaption {
   color: var(--subtitle);
   font-size: var(--research-caption, .86rem);
   line-height: 1.4;
+}
+.metacontrol-figure > header { grid-area: head; }
+.metacontrol-figure > svg { grid-area: chart; margin: 0; }
+.metacontrol-figure > figcaption { align-self: start; }
+.metacontrol-figure > figcaption { grid-area: cap; }
+@media (max-width: 960px) {
+  .metacontrol-figure { grid-template-columns: 1fr; grid-template-areas: "head" "chart" "cap"; }
 }
 </style>

@@ -11,19 +11,15 @@ import { artSlug, artSrcset, featuredArt } from '../../../content/art'
       <div class="copy reveal">
         <h2>About</h2>
         <p>
-          Hi, I'm Jordan. I'm a postdoctoral researcher in the <b>Wolpert and Stachenfeld Labs</b> at the
-          <b>Zuckerman Institute at Columbia University</b>. I study <b>how the brain makes sense of a complex world</b>,
-          with a special focus on <b>attention, planning, and action</b>.
+          Hi, I'm Jordan! I study <b>how the brain makes sense of a complex world</b>, especially
+          <b>attention, planning, and action</b>, and how to bridge biological and artificial intelligence.
         </p>
         <p>
-          I'm passionate about <b>bridging biological and artificial intelligence</b>. Some questions I'm thinking about:
-          how do people respond to uncertainty when planning? Do people think differently than machines when playing
-          chess, and why? How might an agent learn what actions are available in a given situation? Answers to these
-          questions will help us better understand ourselves and build more human-like intelligent systems.
+          Questions on my mind: How do people plan under uncertainty? Do people play chess differently than machines?
+          How does an agent learn what actions are available to it?
         </p>
         <p>
-          Outside work, you'll catch me sketching in the city (probably at the Met), running on the West Side Highway,
-          making music with my keyboard or guitar, or snuggling up with a good book.
+          Outside work: sketching at the Met, running the West Side Highway, keyboard and guitar, a good book.
         </p>
         <a
           class="btn btn-quiet"

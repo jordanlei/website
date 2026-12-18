@@ -5,7 +5,7 @@
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
 .section-sub { max-width: 40em; margin: 0 0 32px; color: var(--soft); }
 .prose { max-width: var(--prose); }
-.meta { font-family: var(--mono); font-size: var(--fs-meta); font-weight: 400; line-height: 1.5; color: var(--faint); }
+.meta { font-family: var(--sans); font-size: var(--fs-meta); font-weight: 500; line-height: 1.5; color: var(--soft); }
 
 /* Three link styles only: text link (base.css), primary button, quiet button. */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid transparent; border-radius: 10px; font-family: var(--sans); font-size: var(--fs-ui); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }

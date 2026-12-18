@@ -1,123 +1,106 @@
+// Research content. Wording comes from Jordan's own papers, thesis, defense talk and CV — titles are
+// the papers' or talks' own, summaries are his CV lines, and each story step is quoted or closely
+// paraphrased from the source named beside it. Keep his hedges ("preliminary", "one monkey",
+// "proof of principle"); don't add claims the sources don't make.
+const R = '/images/research/'
+
 export const researchAtlas = {
-  eyebrow: 'An Odyssey through the Mind',
   title: 'Mechanisms of Attention and Planning',
-  lede: 'How do brains and machines select what matters, then decide how far ahead to think?',
-  frame: 'Four projects, one thread: cognition is selective. My work asks how agents allocate attention, adapt planning effort, represent strategic futures, and decide when further computation is worth it.',
+  question: 'How does the brain implement attention and planning?',
   chapters: [
     {
-      number: '01',
       slug: 'attention',
-      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
-      story: ['/images/research/attention-architecture.png', '/images/research/attention-tasks.png', '/images/research/attention-tasks.png', '/images/research/attention-tasks.png'],
       theme: 'Attention',
-      claim: 'One recurrent gating circuit accounts for attention and binding.',
-      meta: 'Nat. Commun. 2026',
-      subtitle: 'Bidirectional Recurrent Gating',
-      question: 'Recurrent gating for visual attention',
-      backdrop: '/images/research/attention-architecture.png',
-      artifact: '/images/research/attention-tasks.png',
-      artifactAlt: 'Bidirectional recurrent gating model architecture and attention-task outputs',
-      motif: 'Architecture and task behavior',
-      prompt: 'Can recurrent gating explain attention, binding, and task-dependent visual selection?',
-      summary: 'This project asks whether attention and binding can emerge from a biologically inspired neural network with bidirectional recurrent gating between feature and attention pathways.',
-      takeaways: [
-        { label: 'Architecture', text: 'Feature maps and attention maps interact through multiplicative recurrent gates.' },
-        { label: 'Tasks', text: 'The model learns object recognition, grouping, orienting, tracking, pop-out, inhibition of return, and top-down search.' },
-        { label: 'Behavior', text: 'The same mechanism reproduces signatures from psychophysics and neural modulation.' },
+      // Paper title (Nature Communications 2026).
+      title: 'Modeling attention and binding in the brain through bidirectional recurrent gating',
+      meta: 'Salehi, Lei, Benjamin, Müller & Kording · Nat. Commun. 2026',
+      cardMeta: 'Salehi, Lei et al. 2026',
+      // CV.
+      summary: 'Built a biologically inspired neural network with bidirectional recurrent gating that learns object recognition, grouping, orienting, tracking, pop-out, inhibition of return, and top-down search, reproducing signatures from psychophysics and neural modulation.',
+      steps: [
+        // Paper abstract and Fig. 1 caption.
+        { label: 'Architecture', title: 'Bottom-up connections transmit features; top-down and lateral connections transmit attentional gating signals.', text: 'A Feature pathway extracts features. An Attention pathway combines top-down information, the task signal and feature maps into attention maps, which multiplicatively modulate the feature maps of the next iteration.', image: `${R}attention-architecture.png`, alt: 'Model architecture: feature and attention pathways with bidirectional recurrent gating' },
+        // Paper Fig. 1b and results.
+        { label: 'Tasks', title: 'One architecture, many attention tasks.', text: 'The same model learns object recognition, inhibition of return, perceptual grouping, visual inference, object tracking, pop-out and top-down search, on digits and on natural images.', image: `${R}attention-tasks.png`, alt: 'Inputs, predicted attention maps and targets for each attention task' },
+        // Paper abstract.
+        { label: 'Neural findings', title: 'It also replicates neural findings.', text: 'Increased activity for attended objects, features and locations, attention-invariant tuning, and relatively late onset attention.', image: `${R}attention-tasks.png`, alt: 'Inputs, predicted attention maps and targets for each attention task' },
       ],
-      finding: 'Bidirectional recurrent gating provides a unified computational account of attention, binding, and task-dependent visual selection.',
-      interpretation: 'The model is useful less as an engineering trick than as a bridge between neural architecture, behavioral attention phenomena, and learned visual computation.',
-      resources: [
-        { href: 'https://www.nature.com/articles/s41467-026-72146-9', label: 'Nature Communications' },
-      ],
-      badges: [{ label: 'Nat. Commun. 2026', href: 'https://www.nature.com/articles/s41467-026-72146-9' }],
+      resources: [{ href: 'https://www.nature.com/articles/s41467-026-72146-9', label: 'Nature Communications' }],
     },
     {
-      number: '02',
       slug: 'uncertainty',
-      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
-      story: ['/images/research/treasure-task.png', '/images/research/treasure-modelcomparison.png', '/images/research/treasure-policy-compression.png', '/images/research/treasure-policy-compression.png'],
       theme: 'Stochasticity',
-      claim: 'When the world is less predictable, planning becomes more approximate.',
-      meta: 'Nat. Commun. 2026 · TiCS spotlight',
-      subtitle: 'Triangle of Treasures',
-      question: 'Planning under environmental stochasticity',
-      backdrop: '/images/research/treasure-task.png',
-      artifact: '/images/research/treasure-policy-compression.png',
-      artifactAlt: 'Choice, reward, and policy-compression results across reliability, volatility, and controllability conditions',
-      motif: 'Task and model results',
-      prompt: 'How do people adapt their plans in unpredictable environments?',
-      summary: 'Participants navigated a branching tree of treasure chests while the task varied three kinds of stochasticity: unreliable rewards, volatile future states, and imperfect control over actions.',
-      takeaways: [
-        { label: 'Task', text: 'People planned routes through a branching treasure tree while the environment became less predictable.' },
-        { label: 'Analysis', text: 'Computational model comparison separated changes in planning depth from changes in value precision.' },
-        { label: 'Result', text: 'Across the three forms of stochasticity, fitted policy-compression parameters declined.' },
+      // Paper title (Nature Communications 2026).
+      title: 'Environmental stochasticity reduces human planning effort',
+      meta: 'Lei, Olieslagers, Arfaei, Lin & Ma · Nat. Commun. 2026',
+      cardMeta: 'Lei et al. 2026',
+      // Defense talk, Part 1.
+      question: 'How do people adapt their plans in unpredictable environments?',
+      // CV.
+      summary: 'Designed and analyzed three behavioral experiments varying reward reliability, environmental volatility, and action controllability. Showed that people reduce planning effort as environments become more stochastic; computational model comparison linked this adaptation to less precise, more compressed choice policies.',
+      steps: [
+        // Defense talk, "Triangle of Treasures".
+        { label: 'Task', title: 'Triangle of Treasures', text: 'Plan a route to the bottom of a triangle of treasure chests, moving left or right with the F and J keys, to get as many points as possible. 100 participants per experiment.', image: `${R}treasure-task.png`, alt: 'The Triangle of Treasures task' },
+        // Thesis ch. 2 and defense talk.
+        { label: 'Three kinds of stochasticity', title: 'Reliability, volatility, controllability.', text: 'Mystery chests pay a random number instead of what is written on the front; chests further down can change before you reach them; or a move can carry you to the other branch. Participants know only the probability.', image: `${R}treasure-task.png`, alt: 'The Triangle of Treasures task' },
+        // Thesis ch. 2.
+        { label: 'Model comparison', title: 'Filtering stays fixed; sensitivity to value changes.', text: 'Models separated a depth filter on which futures people consider from policy compression, a change in how sensitive choices are to value. The best models kept the filter constant across stochasticity levels while the sensitivity parameter β varied.', image: `${R}treasure-modelcomparison.png`, alt: 'Model comparison across reliability, volatility and controllability' },
+        // Thesis ch. 2.
+        { label: 'Result', title: 'As stochasticity level increased, participants reduced cognitive effort via policy compression.', text: 'First-choice response times fell, and fitted log β declined, in all three kinds of stochasticity.', image: `${R}treasure-policy-compression.png`, alt: 'Choice, reward and policy-compression results across conditions' },
+        // Defense talk, policy-compression card; thesis abstract.
+        { label: 'Takeaway', quote: 'When precision doesn’t pay off, people stop caring about small differences in value.', text: 'Across three forms of stochasticity, people adapt by exerting less planning effort and becoming less sensitive to differences in future values.', image: `${R}treasure-policy-compression.png`, alt: 'Choice, reward and policy-compression results across conditions' },
       ],
-      finding: 'When the environment was less predictable, choices became less sensitive to fine value differences, most clearly through policy compression.',
-      interpretation: 'When the world is less predictable, planning becomes more approximate.',
       dynamicFigure: 'stochasticity',
-      taskDemo: true,
-      resources: [
-        { href: 'https://www.nature.com/articles/s41467-026-78023-9', label: 'Nature Communications' },
-      ],
-      badges: [
-        { label: 'Nat. Commun. 2026', href: 'https://www.nature.com/articles/s41467-026-78023-9' },
-        { label: 'TiCS spotlight', href: 'https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00260-3', quiet: true },
-      ],
+      resources: [{ href: 'https://www.nature.com/articles/s41467-026-78023-9', label: 'Nature Communications' }],
+      badges: [{ label: 'TiCS spotlight', href: 'https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00260-3' }],
     },
     {
-      number: '03',
       slug: 'opponents',
-      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
-      story: ['/images/research/fourinarow-task.png', '/images/research/fourinarow-model-comparison.png', '/images/research/fourinarow-neural-comparison.png', '/images/research/fourinarow-neural-comparison.png'],
       theme: 'Neural',
-      claim: 'A macaque playing Four-in-a-Row looks like it searches ahead.',
-      meta: 'Preliminary · poster',
-      subtitle: 'Four-in-a-Row',
-      question: 'Planning against a strategic opponent',
-      backdrop: '/images/research/fourinarow-task.png',
-      artifact: '/images/research/fourinarow-model-comparison.png',
-      artifactAlt: 'Cross-validated comparison of tree-search, myopic, and feature-lesion models in Four-in-a-Row',
-      portrait: '/images/research/rhesus-macaque.jpg',
-      portraitAlt: 'Rhesus macaque',
-      motif: 'Four-in-a-Row and behavioral model',
-      prompt: 'How does the brain plan in complex strategy games?',
-      summary: 'A rhesus macaque played Four-in-a-Row against a computer opponent in a 4 × 9 game with roughly 10¹⁶ nonterminal states. The project links choices, gaze, and simultaneous recordings from DMPFC, DLPFC, and caudate.',
-      takeaways: [
-        { label: 'Task', text: 'A monkey learned a large strategic game against an opponent.' },
-        { label: 'Search', text: 'Held-out choices were best predicted by feature-based tree search, not myopic alternatives.' },
-        { label: 'Neurons', text: 'Neural activity tracked tree-search value beyond a matched myopic baseline.' },
+      // Talk title (RLDM 2025).
+      title: 'Choice and deliberation in a strategic planning game in monkeys',
+      meta: 'With the Lee lab, Johns Hopkins · Preliminary, one monkey',
+      cardMeta: 'Preliminary',
+      // Defense talk, Part 2.
+      question: 'How does the brain plan in complex strategy games?',
+      // CV.
+      summary: 'In collaboration with Daeyeol Lee’s lab at Johns Hopkins, studied a rhesus macaque playing Four-in-a-Row by jointly analyzing choices, gaze, and frontostriatal recordings. Developed computational models to test how the animal searches future game states; preliminary behavioral and neural evidence favored feature-based tree search over myopic choice.',
+      steps: [
+        // Defense talk, "Our approach".
+        { label: 'Task', title: 'Monkey vs. computer: be the first to get four in a row.', text: 'Players take turns placing a piece on any empty square of a 4 × 9 board. 5,764 games, a 51% win rate, rewarded only for a win.', image: `${R}fourinarow-task.png`, alt: 'The Four-in-a-Row task' },
+        // Defense talk, "Our approach".
+        { label: 'A large game', title: 'About 10¹⁶ possible boards.', text: '47.1% of the boards the monkey faced were never-before-seen.', image: `${R}fourinarow-task.png`, alt: 'The Four-in-a-Row task' },
+        // Thesis ch. 3.
+        { label: 'Model comparison', title: 'Feature-based tree search fit choices better than myopic choice.', text: 'The monkey searches fairly shallowly, but does perform search: considerably shallower than reported in humans.', image: `${R}fourinarow-model-comparison.png`, alt: 'Cross-validated comparison of tree-search, myopic and lesioned models' },
+        // Thesis ch. 3.
+        { label: 'Neurons', title: 'DMPFC, DLPFC and caudate track tree-search value.', text: 'The tracking persists after controlling for the myopic model, and tree search explains firing-rate variance better than the myopic model.', image: `${R}fourinarow-neural-comparison.png`, alt: 'Per-neuron variance explained by tree search versus myopic models' },
+        // Thesis abstract and conclusion.
+        { label: 'Takeaway', quote: 'Early evidence that the monkey engages in deeper-than-myopic search.', text: 'This finding should be read as preliminary: the data so far come from a single monkey, with a second to follow.', image: `${R}fourinarow-neural-comparison.png`, alt: 'Per-neuron variance explained by tree search versus myopic models' },
       ],
-      finding: 'Preliminary one-animal evidence: the behavioral and neural data are most consistent with deeper-than-myopic tree search.',
-      interpretation: 'This is preliminary one-animal evidence, but it shows how systems neuroscience can study planning in a genuinely large state space.',
       dynamicFigure: 'monkey',
-      resources: [
-        { href: '/files/NeuralPoster.pdf', label: 'Poster' },
-      ],
+      resources: [{ href: '/files/NeuralPoster.pdf', label: 'Poster' }],
     },
     {
-      number: '04',
       slug: 'metacontrol',
-      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
-      story: ['/images/research/chess-metacontroller.png', '/images/research/chess-metacontroller.png', '/images/research/chess-metacontroller-frontier.png', '/images/research/chess-frontier.png'],
       theme: 'Metacontrol',
-      claim: 'Learning when to stop thinking, from the search tree itself.',
-      meta: 'In progress',
-      subtitle: 'Metaplanning in Chess',
-      question: 'Deciding when to stop planning',
-      backdrop: '/images/research/chess-metacontroller.png',
-      artifact: '/images/research/chess-metacontroller-frontier.png',
-      artifactAlt: 'Performance of a learned chess metacontroller compared with stopping baselines',
-      motif: 'Learned halt-or-continue control',
-      prompt: 'Can we learn when to think?',
-      summary: 'Chess makes metaplanning measurable: people spend different amounts of time across board states, and a model can learn whether to halt or continue from the structure of an evolving search tree.',
-      takeaways: [
-        { label: 'Metacontrol', text: 'Planning has both benefits and costs, so stopping is itself a decision.' },
-        { label: 'Behavior', text: 'Chess players spend longer when there is more to consider, including more legal moves and captures.' },
-        { label: 'Network', text: 'A graph neural network learned a halt-or-continue policy from partial search trees.' },
+      // CV.
+      title: 'Metaplanning in chess',
+      meta: 'With Marcelo Mattar and Tom Griffiths · Ongoing',
+      cardMeta: 'Ongoing',
+      // Defense talk, Part 3.
+      question: 'Can we learn when to think?',
+      // CV.
+      summary: 'With Marcelo Mattar (NYU) and Tom Griffiths (Princeton), developing a graph neural network that learns when to stop or continue search from an evolving chess game tree, modeling how people allocate computation during planning.',
+      steps: [
+        // Defense talk, "Plan or act?".
+        { label: 'Plan or act?', title: 'People weigh the cognitive costs and benefits of thinking when making decisions.', text: 'Knowing when to stop thinking is critical: stop too early or too late, and both cost.', image: `${R}chess-metacontroller.png`, alt: 'The metacontrol loop: planner, metacontroller, halt or continue' },
+        // Thesis ch. 4.
+        { label: 'Metacontrol', title: 'After each expansion, continue or halt.', text: 'A planner grows a search tree one expansion at a time. After each one, a metacontroller reads the whole partial tree and chooses to continue or to halt and play the current best move. It is trained to minimize regret under a cost per step.', image: `${R}chess-metacontroller.png`, alt: 'The metacontrol loop: planner, metacontroller, halt or continue' },
+        // Thesis ch. 4.
+        { label: 'Which stopping rule wins?', title: 'Competitive with or better than the baselines in most cost regimes.', text: 'Compared with always stopping, always continuing, a fixed stop, tree statistics and the action gap. Not in every regime: at one cost setting (λ = 0.003), the action-gap rule does better.', image: `${R}chess-metacontroller-frontier.png`, alt: 'Regret of the metacontroller and baseline stopping rules' },
+        // Thesis abstract and ch. 4.
+        { label: 'Takeaway', quote: 'The halt-or-continue decision is learnable from tree structure alone.', text: 'A proof of principle. Work on this project is ongoing.', image: `${R}chess-frontier.png`, alt: 'Regret against stopping step for each stopping rule' },
       ],
-      finding: 'A learned metacontroller can regulate search from the tree itself rather than a fixed compute budget; it remains a normative benchmark, not yet a fitted model of human response time.',
-      interpretation: 'The human and model results remain separate for now: this is a normative benchmark, not yet a fitted account of human response time.',
       dynamicFigure: 'chess',
       resources: [],
     },

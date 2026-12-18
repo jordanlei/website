@@ -532,7 +532,7 @@ onUnmounted(() => {
   box-sizing: border-box;
   padding: 0.5rem;
   background: #fff;
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   color: #111;
 }
 
@@ -551,7 +551,7 @@ onUnmounted(() => {
 }
 
 .cond-header {
-  font-size: var(--research-meta, .84rem);
+  font-size: 14px;
   color: #6b7280;
   text-align: center;
 }

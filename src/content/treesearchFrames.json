@@ -1,0 +1,222 @@
+[
+  {
+    "id": "n0",
+    "self": [
+      22
+    ],
+    "opponent": [
+      3,
+      33
+    ],
+    "value": 0.1,
+    "pv": true
+  },
+  {
+    "id": "n0",
+    "self": [
+      22
+    ],
+    "opponent": [
+      3,
+      33
+    ],
+    "value": -1.7,
+    "pv": true,
+    "children": [
+      {
+        "id": "n1",
+        "self": [
+          22,
+          23
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -1.7,
+        "pv": true,
+        "move": 23
+      },
+      {
+        "id": "n2",
+        "self": [
+          21,
+          22
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -0.9,
+        "pv": false,
+        "move": 21
+      }
+    ]
+  },
+  {
+    "id": "n0",
+    "self": [
+      22
+    ],
+    "opponent": [
+      3,
+      33
+    ],
+    "value": -1.1,
+    "pv": true,
+    "children": [
+      {
+        "id": "n1",
+        "self": [
+          22,
+          23
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -1.1,
+        "pv": true,
+        "move": 23,
+        "children": [
+          {
+            "id": "n2",
+            "self": [
+              22,
+              23
+            ],
+            "opponent": [
+              3,
+              24,
+              33
+            ],
+            "value": -1.1,
+            "pv": true,
+            "move": 24
+          },
+          {
+            "id": "n3",
+            "self": [
+              22,
+              23
+            ],
+            "opponent": [
+              3,
+              21,
+              33
+            ],
+            "value": -1.5,
+            "pv": false,
+            "move": 21
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "self": [
+          21,
+          22
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -0.9,
+        "pv": false,
+        "move": 21
+      }
+    ]
+  },
+  {
+    "id": "n0",
+    "self": [
+      22
+    ],
+    "opponent": [
+      3,
+      33
+    ],
+    "value": -1.5,
+    "pv": true,
+    "children": [
+      {
+        "id": "n1",
+        "self": [
+          22,
+          23
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -1.5,
+        "pv": true,
+        "move": 23,
+        "children": [
+          {
+            "id": "n2",
+            "self": [
+              22,
+              23
+            ],
+            "opponent": [
+              3,
+              24,
+              33
+            ],
+            "value": -3.8,
+            "pv": false,
+            "move": 24,
+            "children": [
+              {
+                "id": "n3",
+                "self": [
+                  21,
+                  22,
+                  23
+                ],
+                "opponent": [
+                  3,
+                  24,
+                  33
+                ],
+                "value": -3.8,
+                "pv": false,
+                "move": 21
+              }
+            ]
+          },
+          {
+            "id": "n4",
+            "self": [
+              22,
+              23
+            ],
+            "opponent": [
+              3,
+              21,
+              33
+            ],
+            "value": -1.5,
+            "pv": true,
+            "move": 21
+          }
+        ]
+      },
+      {
+        "id": "n5",
+        "self": [
+          21,
+          22
+        ],
+        "opponent": [
+          3,
+          33
+        ],
+        "value": -0.9,
+        "pv": false,
+        "move": 21
+      }
+    ]
+  }
+]

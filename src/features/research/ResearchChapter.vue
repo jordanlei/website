@@ -17,15 +17,16 @@ const chapter = computed(() => chapters[index.value])
 const next = computed(() => chapters[(index.value + 1) % chapters.length])
 const loopKind = { attention: 'attention', uncertainty: 'stochasticity', opponents: 'neural', metacontrol: 'metacontrol' }
 
-// The story: one step per takeaway, then the finding. Each step names the figure beside it.
-const steps = computed(() => {
-  const c = chapter.value
-  return [
-    ...c.takeaways.map((t, i) => ({ label: t.label, title: t.text, text: '', image: c.story[i], alt: i === 0 ? c.motif : c.artifactAlt })),
-    { label: 'Finding', quote: c.finding, text: c.interpretation, image: c.story[c.takeaways.length], alt: c.artifactAlt },
-  ]
+// The story splits around the interactive figure: everything up to the takeaway, then the figure,
+// then the takeaway. A chapter without a figure (or without a takeaway) keeps one story.
+const split = computed(() => {
+  const steps = chapter.value.steps
+  const t = chapter.value.dynamicFigure ? steps.findIndex((st) => st.label === 'Takeaway') : -1
+  return t > 0 ? [steps.slice(0, t), steps.slice(t)] : [steps, []]
 })
-const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !chapter.value.resources.some((r) => r.href === b.href)))
+const storyBefore = computed(() => split.value[0])
+const storyAfter = computed(() => split.value[1])
+const extraBadges = computed(() => chapter.value.badges || [])
 </script>
 
 <template>
@@ -42,7 +43,7 @@ const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !c
           <p class="meta">
             {{ chapter.theme }} · {{ chapter.meta }}
           </p>
-          <h1>{{ chapter.claim }}</h1>
+          <h1>{{ chapter.title }}</h1>
           <p class="summary">
             {{ chapter.summary }}
           </p>
@@ -50,15 +51,15 @@ const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !c
             <a
               v-for="r in chapter.resources"
               :key="r.href"
-              class="btn btn-quiet"
+              :class="['btn', /Nature/.test(r.label) ? 'btn-primary' : 'btn-quiet']"
               :href="r.href"
               target="_blank"
               rel="noopener noreferrer"
-            >{{ r.label }} ↗</a>
+            >{{ r.label === 'Nature Communications' ? 'Nat. Commun. paper' : r.label }} ↗</a>
             <a
               v-for="b in extraBadges"
               :key="b.href"
-              class="btn btn-quiet"
+              :class="['btn', 'btn-quiet', { featured: /TiCS/.test(b.label) }]"
               :href="b.href"
               target="_blank"
               rel="noopener noreferrer"
@@ -74,21 +75,24 @@ const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !c
       </header>
 
       <section class="wrap story-wrap">
-        <h2 class="question">
-          {{ chapter.prompt }}
+        <h2
+          v-if="chapter.question"
+          class="question"
+        >
+          {{ chapter.question }}
         </h2>
-        <ScrollStory :steps="steps" />
+        <ScrollStory
+          :key="`${chapter.slug}-a`"
+          :steps="storyBefore"
+        />
       </section>
 
+      <!-- The interactive figure sits right after the evidence it lets you explore, before the takeaway. -->
       <section
         v-if="chapter.dynamicFigure"
         class="explore"
       >
         <div class="wrap">
-          <h2>Explore it yourself</h2>
-          <p class="section-sub">
-            Now that you know what to look for, the live figure: switch conditions and watch the data respond.
-          </p>
           <div class="figure-host">
             <StochasticityFigure v-if="chapter.dynamicFigure === 'stochasticity'" />
             <NeuralEncodingFigure v-else-if="chapter.dynamicFigure === 'monkey'" />
@@ -97,10 +101,20 @@ const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !c
         </div>
       </section>
 
+      <section
+        v-if="storyAfter.length"
+        class="wrap story-wrap after"
+      >
+        <ScrollStory
+          :key="`${chapter.slug}-b`"
+          :steps="storyAfter"
+        />
+      </section>
+
       <nav class="wrap next">
         <router-link :to="`/research/${next.slug}`">
           <span class="meta">Next project · {{ next.theme }}</span>
-          <strong>{{ next.claim }} →</strong>
+          <strong>{{ next.title }} →</strong>
         </router-link>
       </nav>
     </article>
@@ -111,24 +125,27 @@ const extraBadges = computed(() => (chapter.value.badges || []).filter((b) => !c
 .opener { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: calc(var(--gutter) * 2); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 6vw, 72px); }
 h1 { margin: 12px 0 18px; font-family: var(--serif); font-size: var(--fs-claim); font-weight: 500; line-height: 1.04; letter-spacing: -.025em; }
 .summary { max-width: 34em; color: var(--soft); font-size: 18px; }
+.links .featured { border-color: transparent; background: var(--accent-wash); color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .vis { aspect-ratio: 4 / 3; border-radius: 16px; background: var(--band); overflow: hidden; }
 .story-wrap { padding-top: clamp(24px, 4vw, 48px); }
 .question { max-width: 24em; font-size: clamp(24px, 2.6vw, 32px); }
 .explore { padding: clamp(56px, 7vw, 96px) 0; background: var(--band); }
+.explore .meta { margin: 0 0 16px; }
+.story-wrap.after { padding-top: 0; }
 .figure-host {
   --research-panel-bg: #fff;
   --research-panel-pad: clamp(16px, 2.5vw, 24px);
   --research-panel-title: 20px;
   --research-panel-note: 15px;
   --research-caption: 14px;
-  --research-meta: 12.5px;
-  --research-axis: 14px;
-  --research-axis-title: 15px;
-  --research-plot-label: 15px;
-  --research-scatter-tick: 24px;
-  --research-scatter-axis: 28px;
-  --research-scatter-label: 21px;
+  --research-meta: 13.5px;
+  --research-axis: 13px;
+  --research-axis-title: 14px;
+  --research-plot-label: 14px;
+  --research-scatter-tick: 20px;
+  --research-scatter-axis: 22px;
+  --research-scatter-label: 20px;
 }
 .next { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
 .next a { display: grid; gap: 6px; padding: 28px; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; transition: box-shadow .2s; }

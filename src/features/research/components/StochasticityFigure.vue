@@ -52,10 +52,8 @@ const y = (value) => plot.top + ((yDomain[1] - value) / (yDomain[1] - yDomain[0]
     <section class="task-demo">
       <div class="task-head">
         <div>
-          <p>Watch the task</p>
           <h3>Changing treasure tree</h3>
         </div>
-        <span>Autoplay demo</span>
       </div>
       <div
         class="condition-tabs"
@@ -86,7 +84,6 @@ const y = (value) => plot.top + ((yDomain[1] - value) / (yDomain[1] - yDomain[0]
 
     <figure class="result-figure">
       <header>
-        <p>Policy compression</p>
         <h3>Value sensitivity (log β) declined with stochasticity</h3>
       </header>
       <p class="condition-description">
@@ -168,8 +165,11 @@ const y = (value) => plot.top + ((yDomain[1] - value) / (yDomain[1] - yDomain[0]
 
 <style scoped>
 .stochasticity-figure {
+  /* The task and its result side by side when wide, at matched heights. */
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem clamp(24px, 3vw, 40px);
+  align-items: start;
   margin: 0;
   padding: var(--research-panel-pad, 1.1rem);
   background: var(--research-panel-bg, #fff);
@@ -183,8 +183,7 @@ const y = (value) => plot.top + ((yDomain[1] - value) / (yDomain[1] - yDomain[0]
 }
 
 .result-figure {
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+  padding-top: 0;
 }
 
 .task-head {
@@ -198,7 +197,7 @@ const y = (value) => plot.top + ((yDomain[1] - value) / (yDomain[1] - yDomain[0]
 header p {
   margin: 0 0 .25rem;
   color: var(--signal-magenta);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-meta, .74rem);
   font-weight: 500;
   letter-spacing: 0;
@@ -217,7 +216,7 @@ header h3 {
 .task-head > span {
   flex: 0 0 auto;
   color: var(--subtitle);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-meta, .74rem);
   font-weight: 500;
   letter-spacing: 0;
@@ -266,6 +265,8 @@ button.active {
 svg {
   display: block;
   width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
   height: auto;
   margin-top: .15rem;
   overflow: visible;
@@ -305,9 +306,9 @@ circle {
 .axis-label,
 .x-tick {
   fill: var(--subtitle);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: var(--research-axis, 13px);
-  font-weight: 700;
+  font-weight: 500;
   text-anchor: end;
 }
 
@@ -343,5 +344,9 @@ figcaption {
   .task-head {
     align-items: flex-start;
   }
+}
+@media (max-width: 960px) {
+  .stochasticity-figure { grid-template-columns: 1fr; }
+  .result-figure { padding-top: 1rem; border-top: 1px solid var(--rule); }
 }
 </style>

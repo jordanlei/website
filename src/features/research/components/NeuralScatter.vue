@@ -101,7 +101,7 @@ const LABEL_LEAD = 0.35
       :viewBox="`0 0 ${W} ${H}`"
       class="r2s-plot"
       :class="{ 'r2s-dim': dimmed }"
-      font-family="var(--mono-font)"
+      font-family="var(--sans)"
     >
       <!-- ══ axes + grid + y=x (click 1) ══ -->
       <g
@@ -292,7 +292,7 @@ const LABEL_LEAD = 0.35
 .r2s-ref   { stroke: var(--subtitle); stroke-width: 1.5; stroke-dasharray: 6 6; }
 .r2s-tick  {
   font-size: var(--research-scatter-tick, 24px); fill: var(--subtitle);
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-variant-numeric: tabular-nums;
 }
 .r2s-axis-title { font-size: var(--research-scatter-axis, 29px); fill: var(--color); }
@@ -343,7 +343,7 @@ const LABEL_LEAD = 0.35
   justify-content: center;
   gap: 1rem;
   margin-top: .5rem;
-  font-family: var(--mono-font);
+  font-family: var(--sans);
   font-size: .82rem;
   color: var(--color);
 }

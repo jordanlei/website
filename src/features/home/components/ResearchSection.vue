@@ -19,7 +19,7 @@ import ProjectCard from '../../../shared/components/ProjectCard.vue'
         </router-link>
       </div>
       <p class="section-sub">
-        Four projects, one thread: minds are selective about what they attend to and how much they think ahead.
+        {{ researchAtlas.question }}
       </p>
       <div class="cards">
         <ProjectCard

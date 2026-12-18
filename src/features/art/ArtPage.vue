@@ -27,10 +27,9 @@ const rail = [
   >
     <div class="art">
       <header class="wrap intro">
-        <h1>Studio</h1>
+        <h1>Observations in color.</h1>
         <p>
-          Oil, acrylic, pen and digital, 2022 to 2024. Mostly painted from life in New York and on the road,
-          plus a few neurons. {{ workCount }} works and one short film.
+          Selected work, 2022 to 2024: oil, acrylic, digital, pen and film. {{ workCount }} works and one short film.
         </p>
       </header>
       <section

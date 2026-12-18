@@ -1,36 +1,65 @@
 <script setup>
 import ProjectLoop from './ProjectLoop.vue'
 
-// One link per card: the whole card opens the project's chapter. The visual carries a
-// view-transition name, so it grows into the chapter's opening visual.
+// The card's visual and title open the project's chapter; the paper, spotlight or poster links sit
+// below as their own links, so they can be reached straight from the front page. The visual carries
+// a view-transition name, so it grows into the chapter's opening visual.
 defineProps({ chapter: { type: Object, required: true } })
+// Published work is highlighted: the paper by its journal, and the TiCS spotlight.
+const short = (label) => (label === 'Nature Communications' ? 'Nat. Commun. paper' : label)
+const featured = (label) => /Nature|TiCS/.test(label)
+const links = (c) => [...(c.resources || []), ...(c.badges || [])].filter((x) => x.href)
 const loopKind = { attention: 'attention', uncertainty: 'stochasticity', opponents: 'neural', metacontrol: 'metacontrol' }
 </script>
 
 <template>
-  <router-link
-    class="project-card reveal"
-    :to="`/research/${chapter.slug}`"
-  >
-    <div
-      class="vis"
-      :style="{ viewTransitionName: `project-${chapter.slug}` }"
+  <article class="project-card reveal">
+    <router-link
+      class="main"
+      :to="`/research/${chapter.slug}`"
     >
-      <ProjectLoop :kind="loopKind[chapter.slug]" />
+      <div
+        class="vis"
+        :style="{ viewTransitionName: `project-${chapter.slug}` }"
+      >
+        <ProjectLoop :kind="loopKind[chapter.slug]" />
+      </div>
+      <span class="meta">{{ chapter.theme }} · {{ chapter.cardMeta }}</span>
+      <strong>{{ chapter.title }}</strong>
+    </router-link>
+    <div class="links">
+      <a
+        v-for="r in links(chapter)"
+        :key="r.href"
+        :class="{ featured: featured(r.label) }"
+        :href="r.href"
+        target="_blank"
+        rel="noopener noreferrer"
+      >{{ short(r.label) }} ↗</a>
     </div>
-    <span class="meta">{{ chapter.theme }} · {{ chapter.meta }}</span>
-    <strong>{{ chapter.claim }}</strong>
-    <span class="go">Explore →</span>
-  </router-link>
+    <router-link
+      class="go"
+      :to="`/research/${chapter.slug}`"
+    >
+      Explore →
+    </router-link>
+  </article>
 </template>
 
 <style scoped>
-.project-card { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
-.project-card:hover { text-decoration: none; }
+.project-card { display: flex; flex-direction: column; }
+.main { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+.main:hover { text-decoration: none; }
 .vis { aspect-ratio: 4 / 3; margin-bottom: 14px; overflow: hidden; border-radius: var(--radius); background: var(--band); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
-.project-card:hover .vis { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(20, 24, 30, .35); }
+.main:hover .vis { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(20, 24, 30, .35); }
 .meta { margin-bottom: 6px; }
 strong { font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; }
-.go { margin-top: auto; padding-top: 10px; color: var(--accent); font-size: var(--fs-ui); font-weight: 600; }
-.project-card:hover .go { text-decoration: underline; text-underline-offset: 3px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; padding-top: 12px; }
+.links:empty { display: none; }
+.links a.featured { border-color: transparent; background: var(--accent-wash); color: var(--accent); }
+.links a.featured:hover { border-color: var(--accent); }
+.links a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.go { align-self: flex-start; margin-top: 12px; color: var(--accent); font-size: var(--fs-ui); font-weight: 600; text-decoration: none; }
+.go:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>
