@@ -55,7 +55,7 @@ const extraBadges = computed(() => chapter.value.badges || [])
               :href="r.href"
               target="_blank"
               rel="noopener noreferrer"
-            >{{ r.label === 'Nature Communications' ? 'Nat. Commun. paper' : r.label }} ↗</a>
+            >{{ r.label === 'Nature Communications' ? 'Nat. Comm. paper' : r.label }} ↗</a>
             <a
               v-for="b in extraBadges"
               :key="b.href"

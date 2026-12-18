@@ -14,12 +14,12 @@ import PlanningTree from '../../../shared/components/PlanningTree.vue'
           href="https://www.nature.com/articles/s41467-026-78023-9"
         >
           <b>New</b>
-          <span>Planning under stochasticity, in <i>Nature Communications</i></span>
+          <span>Planning in stochastic environments, in <i>Nature Communications</i></span>
           <span aria-hidden="true">→</span>
         </a>
         <h1>Jordan Lei</h1>
         <p class="say">
-          I study how brains and machines plan and make decisions.
+          I study how brains and machines think, plan, and act in a messy world.
         </p>
         <p class="who">
           Postdoctoral researcher, Wolpert and Stachenfeld Labs, Columbia University.

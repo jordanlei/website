@@ -6,7 +6,7 @@ import { researchRail } from './researchRail'
 
 const materials = [
   { label: 'Attention, in Nature Communications', href: 'https://www.nature.com/articles/s41467-026-72146-9' },
-  { label: 'Planning under stochasticity, in Nature Communications', href: 'https://www.nature.com/articles/s41467-026-78023-9' },
+  { label: 'Planning in stochastic environments, in Nature Communications', href: 'https://www.nature.com/articles/s41467-026-78023-9' },
   { label: 'Four-in-a-Row neural poster', href: '/files/NeuralPoster.pdf' },
   { label: 'PhD thesis', href: '/files/JordanLei_Thesis.pdf' },
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=GRnnNBYAAAAJ&hl=en' },

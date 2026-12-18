@@ -13,7 +13,7 @@ export const researchAtlas = {
       theme: 'Attention',
       // Paper title (Nature Communications 2026).
       title: 'Modeling attention and binding in the brain through bidirectional recurrent gating',
-      meta: 'Salehi, Lei, Benjamin, Müller & Kording · Nat. Commun. 2026',
+      meta: 'Salehi, Lei, Benjamin, Müller & Kording · Nat. Comm. 2026',
       cardMeta: 'Salehi, Lei et al. 2026',
       // CV.
       summary: 'Built a biologically inspired neural network with bidirectional recurrent gating that learns object recognition, grouping, orienting, tracking, pop-out, inhibition of return, and top-down search, reproducing signatures from psychophysics and neural modulation.',
@@ -32,7 +32,7 @@ export const researchAtlas = {
       theme: 'Stochasticity',
       // Paper title (Nature Communications 2026).
       title: 'Environmental stochasticity reduces human planning effort',
-      meta: 'Lei, Olieslagers, Arfaei, Lin & Ma · Nat. Commun. 2026',
+      meta: 'Lei, Olieslagers, Arfaei, Lin & Ma · Nat. Comm. 2026',
       cardMeta: 'Lei et al. 2026',
       // Defense talk, Part 1.
       question: 'How do people adapt their plans in unpredictable environments?',

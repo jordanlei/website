@@ -26,7 +26,7 @@ import WelcomeSection from './components/WelcomeSection.vue'
       title="Education"
       :items="education"
     />
-    <ContactSection />
     <ArtPreviewSection />
+    <ContactSection />
   </Layout>
 </template>

@@ -6,7 +6,7 @@ import ProjectLoop from './ProjectLoop.vue'
 // a view-transition name, so it grows into the chapter's opening visual.
 defineProps({ chapter: { type: Object, required: true } })
 // Published work is highlighted: the paper by its journal, and the TiCS spotlight.
-const short = (label) => (label === 'Nature Communications' ? 'Nat. Commun. paper' : label)
+const short = (label) => (label === 'Nature Communications' ? 'Nat. Comm. paper' : label)
 const featured = (label) => /Nature|TiCS/.test(label)
 const links = (c) => [...(c.resources || []), ...(c.badges || [])].filter((x) => x.href)
 const loopKind = { attention: 'attention', uncertainty: 'stochasticity', opponents: 'neural', metacontrol: 'metacontrol' }
