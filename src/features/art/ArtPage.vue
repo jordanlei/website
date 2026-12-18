@@ -1,17 +1,10 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
-import { artRows, mobileArtRows } from '../../content/art'
+import { artRows } from '../../content/art'
 import FilmFeature from '../../shared/components/FilmFeature.vue'
 import Gallery from '../../shared/components/Gallery.vue'
 import Layout from '../../shared/components/Layout.vue'
 
 const workCount = artRows.flat().length
-// One gallery at a time (a phone gets one work per row), so a /art#<work> link opens a single viewer.
-const narrow = ref(false)
-let mq
-const sync = () => { narrow.value = mq.matches }
-onMounted(() => { mq = window.matchMedia('(max-width: 760px)'); sync(); mq.addEventListener('change', sync) })
-onUnmounted(() => mq?.removeEventListener('change', sync))
 // /art is a gallery with the lights down: its own header, its own dark ground.
 const rail = [
   { to: '/art', label: 'Paintings', match: (r) => r.path === '/art' && r.hash !== '#film' },
@@ -37,7 +30,7 @@ const rail = [
         class="wrap"
         aria-label="Drawing and painting"
       >
-        <Gallery :images="narrow ? mobileArtRows : artRows" />
+        <Gallery :images="artRows" />
       </section>
       <section
         id="film"

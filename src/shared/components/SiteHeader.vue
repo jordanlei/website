@@ -117,6 +117,9 @@ watch(() => route.fullPath, showCurrent)
 .dark .rail a.on { color: #fff; background: #2a2e33; box-shadow: none; }
 
 @media (max-width: 760px) {
+  /* On a phone the bar is solid, so the page never shows through it while scrolling. */
+  .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header.dark { background: var(--night); }
   .nav a:not(.dest) { display: none; }
   .esc { display: none; }
   .chapter .here { display: none; }

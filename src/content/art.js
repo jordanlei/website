@@ -8,7 +8,6 @@ export const artRows = [
   [{ file: '/images/art/cerebellum.JPG', displayFile: '/images/art/purkinje-studio.jpg', caption: 'Purkinje Cell', subcaption: 'Oil, 2022', width: 3024, height: 3830 }, { file: '/images/art/hippocampus.JPG', caption: 'Hippocampus', subcaption: 'Oil, 2022', width: 3023, height: 2225 }],
 ]
 
-export const mobileArtRows = artRows.flatMap((row) => row.map((item) => [item]))
 
 export const featuredArt = artRows[6][0]
 

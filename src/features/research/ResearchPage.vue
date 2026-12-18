@@ -63,5 +63,5 @@ li { border-bottom: 1px solid var(--line); }
 li a { display: block; padding: 14px 0; color: var(--ink); font-weight: 600; }
 li a:hover { color: var(--accent); }
 @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .cards { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
 </style>

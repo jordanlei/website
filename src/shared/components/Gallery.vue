@@ -167,7 +167,13 @@ onUnmounted(() => { document.documentElement.classList.remove('sheet-open'); win
 figcaption { display: grid; gap: 2px; margin-top: 12px; }
 .t { color: var(--night-ink); font-size: var(--fs-ui); font-weight: 600; }
 figcaption .meta { color: var(--night-faint); }
-@media (max-width: 760px) { .row { flex-direction: column; gap: 32px; margin-bottom: 32px; } }
+/* A phone keeps the rows, just tighter: two works side by side (three for the triptych) at true proportions. */
+@media (max-width: 760px) {
+  .row { gap: 10px; margin-bottom: 24px; }
+  figcaption { margin-top: 8px; }
+  .t { font-size: 13px; line-height: 1.3; }
+  figcaption .meta { font-size: 12px; line-height: 1.3; }
+}
 
 .viewer { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; background: rgba(8, 9, 10, .97); }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px 20px; }

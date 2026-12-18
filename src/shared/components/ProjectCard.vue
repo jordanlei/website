@@ -64,4 +64,13 @@ strong { font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -
 .links a.featured:hover { border-color: var(--accent); }
 .go { align-self: flex-start; margin-top: 12px; color: var(--accent); font-size: var(--fs-ui); font-weight: 600; text-decoration: none; }
 .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Two cards across on a phone: everything a step smaller. */
+@media (max-width: 560px) {
+  .vis { margin-bottom: 10px; border-radius: 10px; }
+  .meta { margin-bottom: 4px; font-size: 12px; }
+  strong { font-size: 14.5px; line-height: 1.3; }
+  .links { gap: 5px; margin-top: 9px; }
+  .links a { padding: 3px 7px; font-size: 11.5px; }
+  .go { margin-top: 9px; font-size: 13px; }
+}
 </style>
