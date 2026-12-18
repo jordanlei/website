@@ -15,11 +15,12 @@ import { artSlug, artSrcset, featuredArt } from '../../../content/art'
           <b>attention, planning, and action</b>, and how to bridge biological and artificial intelligence.
         </p>
         <p>
-          Questions on my mind: How do people plan under uncertainty? Do people play chess differently than machines?
-          How does an agent learn what actions are available to it?
+          Lately I've been asking how people plan when they can't be sure what will happen, whether people play
+          chess differently from machines, and how an agent learns which actions are open to it.
         </p>
         <p>
-          Outside work: sketching at the Met, running the West Side Highway, keyboard and guitar, a good book.
+          Outside of work, you'll find me sketching at the Met, running along the West Side Highway, playing keyboard
+          or guitar, or curled up with a good book.
         </p>
         <a
           class="btn btn-quiet"
