@@ -59,6 +59,6 @@ h2 { margin-bottom: 20px; }
 .plate:hover img { transform: scale(1.01); }
 .plate .cap { display: block; margin-top: 12px; font-size: var(--fs-ui); font-weight: 600; }
 .plate:hover { text-decoration: none; }
-/* On a phone the painting is a modest plate under the text, not a full screen of its own. */
-@media (max-width: 820px) { .about { grid-template-columns: 1fr; } .plate { max-width: min(240px, 60%); } }
+/* The painting balances the text in two columns; stacked on a phone it has nothing to balance, so it goes. */
+@media (max-width: 820px) { .about { grid-template-columns: 1fr; } .plate { display: none; } }
 </style>
