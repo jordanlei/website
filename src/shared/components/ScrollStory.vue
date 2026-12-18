@@ -14,7 +14,8 @@ let observer
 onMounted(() => {
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) active.value = Number(entry.target.dataset.i)
-  }, { rootMargin: '-45% 0px -45% 0px' })
+  // On a phone the figure is pinned across the top, so the reading line sits lower, under it.
+  }, { rootMargin: window.matchMedia('(max-width: 860px)').matches ? '-58% 0px -32% 0px' : '-45% 0px -45% 0px' })
   stepEls.value.forEach((el) => observer.observe(el))
 })
 onUnmounted(() => observer?.disconnect())
@@ -102,13 +103,23 @@ blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(26px,
 .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--line-2); cursor: pointer; transition: background .2s, transform .2s; }
 .dots button.on { background: var(--accent); transform: scale(1.2); }
 
-/* Narrow screens: no pinning. Each step carries its own figure, in reading order. */
+/* Phones: the figure is pinned across the top and the steps scroll up beneath it. As each step
+   reaches the reading line, its figure surfaces (rises and comes into focus) and the text gives the context. */
 @media (max-width: 860px) {
-  .story { grid-template-columns: 1fr; }
-  .stage { display: none; }
-  .steps { padding: 0; }
-  .step { min-height: 0; padding: 28px 0; opacity: 1; }
-  .inline-fig { display: block; width: 100%; margin-top: 18px; padding: 12px; border-radius: var(--radius); background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .story { grid-template-columns: 1fr; gap: 0; }
+  .stage { order: -1; position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: 2; padding: 12px 0 10px; background: var(--bg); }
+  .stage::after { content: ""; position: absolute; top: 100%; right: 0; left: 0; height: 32px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .pin { position: static; height: auto; flex-direction: column; gap: 10px; }
+  .frame { width: 100%; height: 40vh; max-height: 340px; flex: none; }
+  .frame img { padding: 12px; transform: translateY(22px) scale(.96); filter: blur(3px); transition: opacity .55s var(--ease), transform .7s var(--ease), filter .6s var(--ease); }
+  .frame img.on { transform: none; filter: none; }
+  .dots { flex-direction: row; justify-content: center; gap: 8px; }
+  .dots button { width: 7px; height: 7px; }
+  .steps { padding: 6vh 0 34vh; }
+  .step { min-height: 52vh; justify-content: flex-start; padding: 20px 0; opacity: .3; }
+  .step h3 { font-size: 21px; }
+  .step p { font-size: 16px; }
+  blockquote { font-size: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .step { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .step { opacity: 1; } .frame img { transform: none; filter: none; } }
 </style>
