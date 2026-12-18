@@ -32,3 +32,7 @@ html::after {
   opacity: .1;
 }
 @media print { html::after { display: none; } }
+/* iOS 26 Safari colors the status bar from the frontmost fixed layer touching the top edge. The grain is
+   that layer, and it has no solid color, so Safari showed the page blurred through the status bar instead.
+   On iOS the grain goes, and the header's solid strip (SiteHeader.vue) does the tinting. */
+@supports (-webkit-touch-callout: none) { html::after { display: none; } }
