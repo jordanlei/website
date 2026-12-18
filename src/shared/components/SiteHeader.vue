@@ -136,9 +136,10 @@ watch(() => props.dark, setThemeColor)
   .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header.dark { background: var(--night); }
   /* The page runs under the phone's status bar (viewport-fit=cover); this strip keeps that area solid.
-     iOS 26 Safari reports a zero inset in a tab and instead tints the status bar from a fixed bar
-     touching the top edge, so the strip is never zero-height. */
-  .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: max(env(safe-area-inset-top), 2px); background: var(--bg); }
+     iOS 26 Safari reports a zero inset in a tab and instead tints the status bar from an opaque
+     fixed bar touching the top edge; WebKit ignores bars 10px tall or less, so keep it above that.
+     It sits over the header's own (same-colored) top padding, so it never shows. */
+  .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: max(env(safe-area-inset-top), 12px); background: var(--bg); pointer-events: none; }
   .dark .notch { background: var(--night); }
   .nav a:not(.dest) { display: none; }
   .esc { display: none; }
