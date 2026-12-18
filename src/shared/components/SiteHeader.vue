@@ -29,6 +29,8 @@ watch(() => route.fullPath, showCurrent)
 const setThemeColor = () => {
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', props.dark ? '#111315' : '#fafaf9')
+  // The root background shows in the status bar and overscroll areas: keep it dark on dark pages.
+  document.documentElement.classList.toggle('night', props.dark)
 }
 onMounted(setThemeColor)
 watch(() => props.dark, setThemeColor)
@@ -133,8 +135,10 @@ watch(() => props.dark, setThemeColor)
   /* On a phone the bar is solid, so the page never shows through it while scrolling. */
   .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header.dark { background: var(--night); }
-  /* The page runs under the phone's status bar (viewport-fit=cover); this strip keeps that area solid. */
-  .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: env(safe-area-inset-top); background: var(--bg); }
+  /* The page runs under the phone's status bar (viewport-fit=cover); this strip keeps that area solid.
+     iOS 26 Safari reports a zero inset in a tab and instead tints the status bar from a fixed bar
+     touching the top edge, so the strip is never zero-height. */
+  .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: max(env(safe-area-inset-top), 2px); background: var(--bg); }
   .dark .notch { background: var(--night); }
   .nav a:not(.dest) { display: none; }
   .esc { display: none; }
