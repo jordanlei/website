@@ -24,10 +24,22 @@ const showCurrent = async () => {
 }
 onMounted(showCurrent)
 watch(() => route.fullPath, showCurrent)
+
+// Phones tint the status bar from theme-color: match the page, light or dark.
+const setThemeColor = () => {
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', props.dark ? '#111315' : '#fafaf9')
+}
+onMounted(setThemeColor)
+watch(() => props.dark, setThemeColor)
 </script>
 
 <template>
   <header :class="['site-header', { dark, chapter: !!chapter }]">
+    <div
+      class="notch"
+      aria-hidden="true"
+    />
     <div class="wrap bar">
       <template v-if="!chapter">
         <router-link
@@ -90,6 +102,7 @@ watch(() => route.fullPath, showCurrent)
 
 <style scoped>
 .site-header { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); padding-top: env(safe-area-inset-top); view-transition-name: site-header; }
+.notch { display: none; }
 .bar { display: flex; align-items: center; gap: 20px; height: var(--header-h); }
 .name { margin-right: auto; color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 4px; }
@@ -120,6 +133,9 @@ watch(() => route.fullPath, showCurrent)
   /* On a phone the bar is solid, so the page never shows through it while scrolling. */
   .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header.dark { background: var(--night); }
+  /* The page runs under the phone's status bar (viewport-fit=cover); this strip keeps that area solid. */
+  .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: env(safe-area-inset-top); background: var(--bg); }
+  .dark .notch { background: var(--night); }
   .nav a:not(.dest) { display: none; }
   .esc { display: none; }
   .chapter .here { display: none; }
