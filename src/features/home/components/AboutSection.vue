@@ -36,7 +36,7 @@ import { artSlug, artSrcset, featuredArt } from '../../../content/art'
         <img
           :src="featuredArt.displayFile || featuredArt.file"
           :srcset="artSrcset(featuredArt.displayFile || featuredArt.file)"
-          sizes="(max-width: 760px) 90vw, 420px"
+          sizes="320px"
           :alt="featuredArt.caption"
           loading="lazy"
         >
@@ -54,7 +54,7 @@ h2 { margin-bottom: 20px; }
 .copy p { color: var(--ink-2); }
 .copy b { color: var(--ink); }
 .copy .btn { margin-top: 8px; }
-.plate { display: block; color: var(--ink); text-decoration: none; }
+.plate { display: block; justify-self: end; width: 100%; max-width: 320px; color: var(--ink); text-decoration: none; }
 .plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; transition: transform .4s var(--ease); }
 .plate:hover img { transform: scale(1.01); }
 .plate .cap { display: block; margin-top: 12px; font-size: var(--fs-ui); font-weight: 600; }
