@@ -47,19 +47,21 @@ const loopKind = { attention: 'attention', uncertainty: 'stochasticity', opponen
 </template>
 
 <style scoped>
+/* Every card flows the same way with the same gaps: picture, label, title, links, Explore.
+   Nothing is pushed to the bottom, so a short card simply ends sooner instead of leaving a hole. */
 .project-card { display: flex; flex-direction: column; }
 .main { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
 .main:hover { text-decoration: none; }
-.vis { aspect-ratio: 4 / 3; margin-bottom: 14px; overflow: hidden; border-radius: var(--radius); background: var(--band); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.vis { aspect-ratio: 4 / 3; margin-bottom: 16px; overflow: hidden; border-radius: var(--radius); background: var(--band); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .main:hover .vis { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(20, 24, 30, .35); }
 .meta { margin-bottom: 6px; }
 strong { font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; padding-top: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .links:empty { display: none; }
+.links a { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: border-color .2s, color .2s; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
 .links a.featured { border-color: transparent; background: var(--accent-wash); color: var(--accent); }
 .links a.featured:hover { border-color: var(--accent); }
-.links a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s; }
-.links a:hover { border-color: var(--accent); color: var(--accent); }
 .go { align-self: flex-start; margin-top: 12px; color: var(--accent); font-size: var(--fs-ui); font-weight: 600; text-decoration: none; }
 .go:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>

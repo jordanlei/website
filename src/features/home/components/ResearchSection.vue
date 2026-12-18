@@ -34,7 +34,7 @@ import ProjectCard from '../../../shared/components/ProjectCard.vue'
 
 <style scoped>
 .section { border-top: 1px solid var(--line); }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gutter); align-items: start; }
 @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cards { grid-template-columns: 1fr; gap: 36px; } }
 </style>

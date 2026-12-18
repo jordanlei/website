@@ -55,7 +55,7 @@ const materials = [
 .intro { padding-top: clamp(48px, 8vw, 104px); padding-bottom: 48px; }
 h1 { max-width: 18em; margin: 12px 0 20px; font-family: var(--serif); font-size: var(--fs-claim); font-weight: 500; line-height: 1.06; letter-spacing: -.025em; }
 .frame { max-width: 40em; color: var(--soft); font-size: 18px; }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); padding-bottom: clamp(56px, 8vw, 104px); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--gutter); align-items: start; padding-bottom: clamp(56px, 8vw, 104px); }
 .materials { padding: clamp(48px, 6vw, 80px) 0; border-top: 1px solid var(--line); }
 .materials h2 { margin-bottom: 20px; }
 ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
