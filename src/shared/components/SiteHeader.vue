@@ -144,7 +144,7 @@ watch(() => props.dark, setThemeColor)
   .nav a:not(.dest) { display: none; }
   .esc { display: none; }
   .chapter .here { display: none; }
-  .bar { gap: 12px; }
+  .bar { position: relative; z-index: 102; gap: 12px; }
 }
 @media (hover: none) { .esc { display: none; } }
 </style>
