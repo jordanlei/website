@@ -14,8 +14,7 @@ let observer
 onMounted(() => {
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) if (entry.isIntersecting) active.value = Number(entry.target.dataset.i)
-  // On a phone the figure is pinned across the top, so the reading line sits lower, under it.
-  }, { rootMargin: window.matchMedia('(max-width: 860px)').matches ? '-58% 0px -32% 0px' : '-45% 0px -45% 0px' })
+  }, { rootMargin: '-45% 0px -45% 0px' })
   stepEls.value.forEach((el) => observer.observe(el))
 })
 onUnmounted(() => observer?.disconnect())
@@ -46,6 +45,7 @@ const goTo = (i) => stepEls.value[i]?.scrollIntoView({ behavior: 'smooth', block
         </h3>
         <p>{{ step.text }}</p>
         <img
+          v-if="!i || step.image !== steps[i - 1].image"
           class="inline-fig"
           :src="step.image"
           :alt="step.alt || ''"
@@ -103,23 +103,27 @@ blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(26px,
 .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--line-2); cursor: pointer; transition: background .2s, transform .2s; }
 .dots button.on { background: var(--accent); transform: scale(1.2); }
 
-/* Phones: the figure is pinned across the top and the steps scroll up beneath it. As each step
-   reaches the reading line, its figure surfaces (rises and comes into focus) and the text gives the context. */
+/* Phones: no pinning. Each step is a scene, its figure first and its text under it. The figure surfaces
+   as it reaches the middle of the screen (rises, comes into focus), then fades back as it passes up and
+   the reader moves on to the text, which stays solid. A step that reuses the last figure shows no figure. */
 @media (max-width: 860px) {
   .story { grid-template-columns: 1fr; gap: 0; }
-  .stage { order: -1; position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: 2; padding: 12px 0 10px; background: var(--bg); }
-  .stage::after { content: ""; position: absolute; top: 100%; right: 0; left: 0; height: 32px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-  .pin { position: static; height: auto; flex-direction: column; gap: 10px; }
-  .frame { width: 100%; height: 40vh; max-height: 340px; flex: none; }
-  .frame img { padding: 12px; transform: translateY(22px) scale(.96); filter: blur(3px); transition: opacity .55s var(--ease), transform .7s var(--ease), filter .6s var(--ease); }
-  .frame img.on { transform: none; filter: none; }
-  .dots { flex-direction: row; justify-content: center; gap: 8px; }
-  .dots button { width: 7px; height: 7px; }
-  .steps { padding: 6vh 0 34vh; }
-  .step { min-height: 52vh; justify-content: flex-start; padding: 20px 0; opacity: .3; }
+  .stage { display: none; }
+  .steps { padding: 0; }
+  .step { min-height: 0; padding: 36px 0; opacity: 1; }
   .step h3 { font-size: 21px; }
-  .step p { font-size: 16px; }
+  .step p { font-size: 16px; color: var(--ink-2, var(--soft)); }
   blockquote { font-size: 24px; }
+  .inline-fig { display: block; order: -1; width: 100%; margin-bottom: 22px; padding: 12px; border-radius: var(--radius); background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  @supports (animation-timeline: view()) {
+    .inline-fig { animation: surface linear both; animation-timeline: view(); }
+  }
 }
-@media (prefers-reduced-motion: reduce) { .step { opacity: 1; } .frame img { transform: none; filter: none; } }
+@keyframes surface {
+  0% { opacity: 0; transform: translateY(56px) scale(.93); filter: blur(6px); }
+  38% { opacity: 1; transform: none; filter: none; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .08); }
+  62% { opacity: 1; transform: none; filter: none; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0, 0, 0, .08); }
+  100% { opacity: .15; transform: translateY(-16px) scale(.97); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .step { opacity: 1; } .inline-fig { animation: none !important; } }
 </style>
