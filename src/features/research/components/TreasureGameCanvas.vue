@@ -531,7 +531,7 @@ onUnmounted(() => {
   height: 100%;
   box-sizing: border-box;
   padding: 0.5rem;
-  background: rgba(255, 253, 248, .58);
+  background: #fff;
   font-family: var(--mono-font);
   color: #111;
 }
@@ -569,7 +569,7 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background-color: #fffdf8;
+  background-color: #fff;
   border-radius: 6px;
   box-shadow: inset 0 0 16px rgba(31, 47, 49, 0.1), inset 0 2px 7px rgba(31, 47, 49, 0.07);
 }

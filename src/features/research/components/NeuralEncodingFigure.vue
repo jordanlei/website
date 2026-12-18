@@ -56,7 +56,7 @@ const activeRegion = ref('DMPFC')
 .neural-figure {
   margin: 0;
   padding: var(--research-panel-pad, 1.1rem);
-  background: var(--research-panel-bg, rgba(255, 253, 248, .54));
+  background: var(--research-panel-bg, #fff);
   box-shadow: var(--card-shadow-subtle);
   backdrop-filter: blur(6px);
 }
@@ -67,14 +67,14 @@ header p,
   color: var(--signal-magenta);
   font-family: var(--mono-font);
   font-size: var(--research-meta, .74rem);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 header h3 {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--sans); font-weight: 650; letter-spacing: -.01em;
   font-size: var(--research-panel-title, 1.28rem);
   font-weight: 500;
   line-height: 1.16;
@@ -97,7 +97,7 @@ header span,
 
 .plot-head h3 {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--sans); font-weight: 650; letter-spacing: -.01em;
   font-size: var(--research-panel-title, 1.28rem);
   font-weight: 500;
   line-height: 1.16;
@@ -111,23 +111,23 @@ header span,
 }
 
 button {
-  padding: .38rem .56rem;
+  padding: 7px 12px;
   border: 1px solid var(--rule);
-  border-radius: 0;
-  background: rgba(255, 253, 248, .82);
+  border-radius: 8px;
+  background: #fff;
   color: var(--color);
-  font-family: var(--mono-font);
-  font-size: var(--research-meta, .74rem);
-  font-weight: 800;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
 }
 
 button.active {
   border-color: var(--signal-magenta);
   background: var(--signal-magenta);
-  color: #fffdf8;
+  color: #fff;
 }
 
 figcaption {

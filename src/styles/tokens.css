@@ -1,34 +1,61 @@
+/* Design tokens. One sans voice (Manrope), a serif only for the name and each project's claim
+   (Newsreader), and DM Mono only for small dates and figure labels, in sentence case. */
 :root {
-  --color: rgb(25, 45, 50);
-  --subtitle: rgb(85, 115, 120);
-  --background-color: #f7f5ef;
-  --paper-deep: #eeeae0;
-  --card-bg: rgba(255, 255, 255, .44);
-  --card-border: rgba(25, 45, 50, .13);
-  --primary-blue: #285e69;
-  --hover-bg: rgba(69, 194, 190, .18);
-  --hover-color: #12444e;
-  --card-shadow: 0 12px 32px rgba(31, 47, 49, .06);
-  --section-wash: rgba(247, 245, 239, .44);
-  --section-blur: 4px;
-  --card-wash: rgba(255, 255, 255, .28);
-  --card-blur: 7px;
-  --card-shadow-subtle: 0 5px 16px rgba(31, 47, 49, .04);
-  --card-gap: .9rem;
-  --signal-cyan: #4fbcb9;
-  --signal-magenta: #a8476e;
-  --signal-yellow: #d6a729;
-  --rule: rgba(25, 45, 50, .2);
-  --muted: #5a6d6e;
-  --app-bar-h: 52px;
-  --tab-bar-h: 62px;
-  --m-radius: 14px;
-  --page-max: 1216px;
-  --page-gutter: clamp(1.25rem, 4vw, 2.75rem);
-  --space-1: .5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
-  --mono-font: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --bg: #ffffff;
+  --band: #f4f5f6;
+  --ink: #15181b;
+  --ink-2: #2b3036;
+  --soft: #5b636b;
+  --faint: #8a929a;
+  --line: #e4e7ea;
+  --line-2: #d3d7dc;
+  --accent: #4a47a3;
+  --accent-deep: #3a3784;
+  --accent-wash: #ecebf8;
+  --hot: #c2584e;
+  --night: #111315;
+  --night-2: #1c1f23;
+  --night-ink: #eef0f2;
+  --night-soft: #a9b0b7;
+  --night-faint: #7d858d;
+  --night-line: #2a2f34;
+
+  /* Type scale */
+  --fs-meta: 12.5px;
+  --fs-ui: 14px;
+  --fs-body: 17px;
+  --fs-h3: 20px;
+  --fs-h2: clamp(28px, 3.2vw, 40px);
+  --fs-claim: clamp(30px, 3.8vw, 48px);
+  --fs-name: clamp(52px, 7.4vw, 96px);
+
+  /* One grid */
+  --page-max: 1200px;
+  --gutter: 24px;
+  --margin: clamp(20px, 5vw, 64px);
+  --prose: 680px;
+  --header-h: 60px;
+  --radius: 12px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Older names the research figures still use, mapped onto the new palette. */
+  --color: var(--ink);
+  --subtitle: var(--soft);
+  --muted: var(--soft);
+  --rule: var(--line);
+  --background-color: var(--bg);
+  --paper-deep: var(--band);
+  --primary-blue: var(--accent);
+  --signal-magenta: var(--accent);
+  --signal-cyan: var(--accent);
+  --signal-yellow: var(--accent-wash);
+  --accent-teal: var(--accent);
+  --mono-font: var(--mono);
+  --card-border: var(--line);
+  --card-shadow-subtle: 0 0 0 1px var(--line);
+  --m-radius: var(--radius);
 }

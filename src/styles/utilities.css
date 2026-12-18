@@ -1,9 +1,30 @@
-.banner { width: min(var(--page-max), 100%); margin: 0 auto; padding: var(--space-5) var(--page-gutter) 3.5rem; min-height: 30vh; z-index: 2; }
-.layer { position: fixed; top: calc(-10vh - 100px); width: 140%; height: 170vh; z-index: -1; pointer-events: none; }
-.layer-one { margin-left: 40px; } .layer-two { margin-left: 50px; } .layer-three { margin-left: 60px; }
-.screen { display: block; mix-blend-mode: multiply; opacity: 1; }
-.button { display: inline-flex; align-items: center; gap: .25rem; margin-bottom: 0; padding: .6rem 0; color: var(--color); background: transparent; border-bottom: 1px solid var(--color); border-radius: 0; font-family: var(--mono-font); font-size: 1rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; transition: color .2s, border-color .2s; }.button:hover { color: var(--signal-magenta); border-color: var(--signal-magenta); background: transparent; text-decoration: none; }
-.externallinkimage { margin-top: -6px; margin-left: 6px; opacity: .4; }.defaultImage { height: auto; }
-/* On phones each portrait layer takes the photo's own 3:2 shape, and the face
-   (52.7% across the photo) is pinned to screen center at any aspect ratio. */
-@media (max-width: 768px) { .banner { padding: 3.5rem 1.25rem 3rem; } .hero { position: fixed !important; inset: 0; height: 100svh; overflow: hidden; } .hero > div { height: 100svh; } .layer { top: auto; bottom: 0; width: calc(106svh * 1.5); height: 106svh; margin-left: calc(50vw - .527 * 106svh * 1.5 + var(--split, 0vw)); } .screen { opacity: .5; } .layer-one { --split: -1vw; } .layer-two { --split: 0vw; } .layer-three { --split: 1vw; } .button { min-height: 44px; align-items: center; padding: .75rem 0; font-size: .8rem; } .externallinkimage { width: 12px; height: 12px; margin-top: -5px; } }
+/* The page frame: every section, heading and card starts on the same left edge. */
+.wrap { width: 100%; max-width: calc(var(--page-max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+.section { padding: clamp(56px, 8vw, 104px) 0; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
+.section-sub { max-width: 40em; margin: 0 0 32px; color: var(--soft); }
+.prose { max-width: var(--prose); }
+.meta { font-family: var(--mono); font-size: var(--fs-meta); font-weight: 400; line-height: 1.5; color: var(--faint); }
+
+/* Three link styles only: text link (base.css), primary button, quiet button. */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid transparent; border-radius: 10px; font-family: var(--sans); font-size: var(--fs-ui); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #000; }
+.btn-quiet { background: transparent; border-color: var(--line-2); color: var(--ink); }
+.btn-quiet:hover { border-color: var(--ink); }
+.arrow-link { font-size: var(--fs-ui); font-weight: 600; color: var(--accent); }
+
+/* Content eases in once as it arrives, where the browser supports scroll-driven animation; it never fades out. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes reveal-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  }
+}
+
+/* Page-to-page motion (View Transitions): a short cross-fade, with shared visuals morphing in place. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease); }

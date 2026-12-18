@@ -1,105 +1,95 @@
 <script setup>
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
-import { artSrcset } from '../../content/art'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { artSlug, artSrcset } from '../../content/art'
 
-const props = defineProps({
-  images: {
-    type: Array,
-    required: true,
-  },
-  padding: {
-    type: Number,
-    default: 20,
-  },
-})
+// Rows fill the full width at each work's true proportions (flex-grow = aspect ratio, so every image
+// in a row shares one height). Captions sit under the images. Each work has its own address,
+// /art#<slug>, which opens it in the viewer.
+const props = defineProps({ images: { type: Array, required: true } })
 
-const getRowItems = (row) => {
-  const denom = row.reduce((a, b) => a + b.width / b.height, 0);
-  return row.map((i) => {
-    const width = (i.width / i.height / denom) * (98 - props.padding);
-    return {
-      ...i,
-      computedWidth: `${width}%`,
-      aspectRatio: `${i.width} / ${i.height}`
-    }
-  })
-}
-
-// Full-screen viewer: a horizontal snap track, so swiping between works is native scrolling.
+const route = useRoute()
 const allImages = computed(() => props.images.flat())
 const viewerIndex = ref(null)
 const track = ref(null)
 
-const openViewer = async (item) => {
-  viewerIndex.value = allImages.value.findIndex((i) => i.file === item.file)
+const setHash = (hash) => history.replaceState(history.state, '', `${location.pathname}${hash}`)
+
+const openAt = async (index) => {
+  if (index < 0) return
+  viewerIndex.value = index
   await nextTick()
-  track.value.scrollLeft = viewerIndex.value * track.value.clientWidth
+  track.value.scrollLeft = index * track.value.clientWidth
   track.value.focus()
 }
-
-const closeViewer = () => { viewerIndex.value = null }
-
-const onTrackScroll = () => {
-  viewerIndex.value = Math.round(track.value.scrollLeft / track.value.clientWidth)
+const openViewer = (item) => {
+  openAt(allImages.value.findIndex((i) => i.file === item.file))
+  setHash(`#${artSlug(item)}`)
 }
-
+const closeViewer = () => {
+  viewerIndex.value = null
+  setHash('')
+}
+const onTrackScroll = () => {
+  const i = Math.round(track.value.scrollLeft / track.value.clientWidth)
+  if (i !== viewerIndex.value && allImages.value[i]) { viewerIndex.value = i; setHash(`#${artSlug(allImages.value[i])}`) }
+}
 const step = (delta) => {
   const next = Math.min(allImages.value.length - 1, Math.max(0, viewerIndex.value + delta))
   track.value.scrollTo({ left: next * track.value.clientWidth, behavior: 'smooth' })
 }
-
+// While the viewer is open it owns the keys: Escape closes it (and doesn't also leave the page).
 const onKey = (event) => {
-  if (event.key === 'Escape') closeViewer()
-  if (event.key === 'ArrowRight') step(1)
-  if (event.key === 'ArrowLeft') step(-1)
+  if (viewerIndex.value === null) return
+  if (event.key === 'Escape') { event.preventDefault(); closeViewer() }
+  if (event.key === 'ArrowRight') { event.preventDefault(); step(1) }
+  if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1) }
 }
 
-watch(viewerIndex, (index) => {
-  document.documentElement.classList.toggle('sheet-open', index !== null)
-})
-
-onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
+const openFromHash = () => {
+  const slug = route.hash.slice(1)
+  if (!slug) return
+  openAt(allImages.value.findIndex((i) => artSlug(i) === slug))
+}
+onMounted(() => { openFromHash(); window.addEventListener('keydown', onKey) })
+watch(() => route.hash, openFromHash)
+watch(viewerIndex, (index) => document.documentElement.classList.toggle('sheet-open', index !== null))
+onUnmounted(() => { document.documentElement.classList.remove('sheet-open'); window.removeEventListener('keydown', onKey) })
 </script>
 
 <template>
-  <div
-    class="gallery"
-    :style="{
-      paddingLeft: `${padding / 2}vw`,
-      paddingRight: `${padding / 2}vw`,
-    }"
-  >
+  <div class="gallery">
     <div
       v-for="(row, rowIndex) in images"
       :key="rowIndex"
-      class="gallery-row"
+      class="row"
     >
-      <div
-        v-for="item in getRowItems(row)"
+      <figure
+        v-for="item in row"
+        :id="artSlug(item)"
         :key="item.file"
-        class="image-container"
-        :style="{ width: item.computedWidth, aspectRatio: item.aspectRatio }"
+        class="work"
+        :style="{ '--r': (item.width / item.height).toFixed(4) }"
       >
         <button
           type="button"
-          class="image-frame"
+          class="frame"
           :aria-label="`View ${item.caption}`"
           @click="openViewer(item)"
         >
           <img
             :src="item.file"
             :srcset="artSrcset(item.file)"
-            :sizes="item.computedWidth"
+            sizes="(max-width: 760px) 92vw, 50vw"
             :alt="item.caption"
-            class="gallery-image"
             loading="lazy"
           >
         </button>
-        <div class="image-caption">
-          <h3>{{ item.caption }}</h3>
-          <p>{{ item.subcaption }}</p>
-        </div>
-      </div>
+        <figcaption>
+          <span class="t">{{ item.caption }}</span>
+          <span class="meta">{{ item.subcaption }}</span>
+        </figcaption>
+      </figure>
     </div>
 
     <Teleport to="body">
@@ -112,24 +102,38 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
           :aria-label="allImages[viewerIndex]?.caption"
         >
           <div class="viewer-bar">
-            <span>{{ viewerIndex + 1 }} / {{ allImages.length }}</span>
-            <button
-              type="button"
-              aria-label="Close"
-              @click="closeViewer"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              ><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
+            <span>{{ viewerIndex + 1 }} of {{ allImages.length }}</span>
+            <div class="viewer-actions">
+              <button
+                type="button"
+                aria-label="Previous"
+                :disabled="viewerIndex === 0"
+                @click="step(-1)"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next"
+                :disabled="viewerIndex === allImages.length - 1"
+                @click="step(1)"
+              >
+                →
+              </button>
+              <button
+                type="button"
+                aria-label="Close"
+                @click="closeViewer"
+              >
+                ✕
+              </button>
+            </div>
           </div>
           <div
             ref="track"
             class="viewer-track"
             tabindex="-1"
             @scroll.passive="onTrackScroll"
-            @keydown="onKey"
           >
             <figure
               v-for="item in allImages"
@@ -140,6 +144,7 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
               <img
                 :src="item.file"
                 :alt="item.caption"
+                loading="lazy"
               >
               <figcaption>
                 <strong>{{ item.caption }}</strong>
@@ -154,46 +159,30 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
 </template>
 
 <style scoped>
-.gallery {
-  display: flex;
-  flex-direction: column;
-}
+.row { display: flex; gap: var(--gutter); margin-bottom: 40px; }
+.work { flex: var(--r) 1 0; margin: 0; min-width: 0; scroll-margin-top: 120px; }
+.frame { display: block; width: 100%; aspect-ratio: var(--r); padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: var(--night-2); cursor: zoom-in; }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.work:hover .frame img { transform: scale(1.015); }
+figcaption { display: grid; gap: 2px; margin-top: 12px; }
+.t { color: var(--night-ink); font-size: var(--fs-ui); font-weight: 600; }
+figcaption .meta { color: var(--night-faint); }
+@media (max-width: 760px) { .row { flex-direction: column; gap: 32px; margin-bottom: 32px; } }
 
-.gallery-row {
-  display: flex;
-  gap: 1.1rem;
-  width: 100%;
-  margin-bottom: 3.5rem;
-}
-
-.image-container { position: relative; overflow: visible; display: grid; grid-template-rows: 1fr auto; min-width: 0; }
-
-.image-frame { display: block; width: 100%; aspect-ratio: inherit; padding: 0; overflow: hidden; border: 0; background: var(--paper-deep); cursor: zoom-in; }
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .3s ease;
-}
-
-.image-caption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-top: .55rem; border-top: 1px solid var(--rule); }.image-caption h3, .image-caption p { margin: 0; font-family: var(--mono-font); font-size: .78rem; font-weight: 500; letter-spacing: .035em; line-height: 1.4; text-transform: uppercase; }.image-caption p { color: var(--muted); white-space: nowrap; }.image-container:hover .gallery-image { transform: scale(1.035); }
-
-.viewer { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; background: rgba(18, 26, 28, .985); }
-.viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + .5rem) 1rem .5rem 1.25rem; }
-.viewer-bar span { color: rgba(247, 245, 239, .7); font-family: var(--mono-font); font-size: .82rem; font-weight: 700; letter-spacing: .06em; }
-.viewer-bar button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(247, 245, 239, .12); cursor: pointer; }
-.viewer-bar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: #f7f5ef; stroke-width: 2; stroke-linecap: round; }
+.viewer { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; background: rgba(8, 9, 10, .97); }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px 20px; }
+.viewer-bar span { color: var(--night-soft); font-family: var(--mono); font-size: var(--fs-meta); }
+.viewer-actions { display: flex; gap: 8px; }
+.viewer-actions button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font-size: 16px; cursor: pointer; }
+.viewer-actions button:disabled { opacity: .3; cursor: default; }
 .viewer-track { display: flex; flex: 1; min-height: 0; overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
 .viewer-track::-webkit-scrollbar { display: none; }
-.viewer-slide { display: flex; flex: 0 0 100%; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; margin: 0; padding: 0 1rem calc(env(safe-area-inset-bottom) + 1.5rem); scroll-snap-align: center; scroll-snap-stop: always; }
-.viewer-slide img { display: block !important; max-width: 100%; max-height: calc(100% - 4rem); object-fit: contain; }
-.viewer-slide figcaption { display: grid; justify-items: center; gap: .2rem; text-align: center; }
-.viewer-slide strong { color: #f7f5ef; font-family: 'Playfair Display', serif; font-size: 1.25rem; }
-.viewer-slide span { color: rgba(247, 245, 239, .6); font-family: var(--mono-font); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.viewer-slide { display: flex; flex: 0 0 100%; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: 0; padding: 0 16px calc(env(safe-area-inset-bottom) + 24px); scroll-snap-align: center; scroll-snap-stop: always; }
+.viewer-slide img { max-width: 100%; max-height: calc(100% - 64px); object-fit: contain; }
+.viewer-slide figcaption { justify-items: center; text-align: center; }
+.viewer-slide strong { color: #fff; font-size: 16px; font-weight: 600; }
+.viewer-slide span { color: var(--night-faint); font-family: var(--mono); font-size: var(--fs-meta); }
 .viewer-enter-active, .viewer-leave-active { transition: opacity .25s ease; }
 .viewer-enter-from, .viewer-leave-to { opacity: 0; }
-
-@media (max-width: 768px) { .gallery-row { margin-bottom: 2.25rem; }.image-caption { display: block; }.image-caption h3, .image-caption p { font-size: .76rem; }.image-caption p { margin-top: .25rem; }.image-frame { border-radius: var(--m-radius); }.image-container:hover .gallery-image { transform: none; }.image-frame:active .gallery-image { transform: scale(.98); } }
+@media (hover: none) { .viewer-actions button[aria-label='Previous'], .viewer-actions button[aria-label='Next'] { display: none; } }
 </style>

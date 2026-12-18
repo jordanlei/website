@@ -94,7 +94,7 @@ function x(value) { return 180 + (value / 0.055) * 278 }
 .metacontrol-figure {
   margin: 0;
   padding: var(--research-panel-pad, 1.1rem);
-  background: var(--research-panel-bg, rgba(255, 253, 248, .54));
+  background: var(--research-panel-bg, #fff);
   box-shadow: var(--card-shadow-subtle);
   backdrop-filter: blur(6px);
 }
@@ -104,14 +104,14 @@ header p {
   color: var(--signal-magenta);
   font-family: var(--mono-font);
   font-size: var(--research-meta, .74rem);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 header h3 {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--sans); font-weight: 650; letter-spacing: -.01em;
   font-size: var(--research-panel-title, 1.28rem);
   font-weight: 500;
   line-height: 1.16;
@@ -156,7 +156,7 @@ svg {
 
 circle {
   fill: var(--signal-magenta);
-  stroke: #fffdf8;
+  stroke: #fff;
   stroke-width: 2;
 }
 

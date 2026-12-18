@@ -2,7 +2,9 @@
 
 Personal portfolio for Jordan Lei: research, experience, education, contact information, and an art archive.
 
-The site is intentionally lightweight and content-driven. The homepage acts as the primary portfolio, while `/art` is a dedicated archive view for artwork.
+The site is intentionally lightweight and content-driven. The homepage acts as the primary portfolio. `/research` and `/research/:slug` (one page per project, with a scroll story and the live figure) and `/art` (a dark gallery; `/art#<work>` opens one work) are chapters with their own header: a way home, the page title, a rail, and Escape to go home.
+
+Design system (src/styles/tokens.css): white ground, ink #15181B, one indigo accent #4A47A3. Manrope for everything read or clicked, Newsreader only for the name and each project's claim, DM Mono only for small dates and labels in sentence case. One 12-column grid, 1200px max.
 
 ## Stack
 

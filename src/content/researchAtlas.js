@@ -7,7 +7,11 @@ export const researchAtlas = {
     {
       number: '01',
       slug: 'attention',
+      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
+      story: ['/images/research/attention-architecture.png', '/images/research/attention-tasks.png', '/images/research/attention-tasks.png', '/images/research/attention-tasks.png'],
       theme: 'Attention',
+      claim: 'One recurrent gating circuit accounts for attention and binding.',
+      meta: 'Nat. Commun. 2026',
       subtitle: 'Bidirectional Recurrent Gating',
       question: 'Recurrent gating for visual attention',
       backdrop: '/images/research/attention-architecture.png',
@@ -31,7 +35,11 @@ export const researchAtlas = {
     {
       number: '02',
       slug: 'uncertainty',
+      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
+      story: ['/images/research/treasure-task.png', '/images/research/treasure-modelcomparison.png', '/images/research/treasure-policy-compression.png', '/images/research/treasure-policy-compression.png'],
       theme: 'Stochasticity',
+      claim: 'When the world is less predictable, planning becomes more approximate.',
+      meta: 'Nat. Commun. 2026 · TiCS spotlight',
       subtitle: 'Triangle of Treasures',
       question: 'Planning under environmental stochasticity',
       backdrop: '/images/research/treasure-task.png',
@@ -60,7 +68,11 @@ export const researchAtlas = {
     {
       number: '03',
       slug: 'opponents',
+      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
+      story: ['/images/research/fourinarow-task.png', '/images/research/fourinarow-model-comparison.png', '/images/research/fourinarow-neural-comparison.png', '/images/research/fourinarow-neural-comparison.png'],
       theme: 'Neural',
+      claim: 'A macaque playing Four-in-a-Row looks like it searches ahead.',
+      meta: 'Preliminary · poster',
       subtitle: 'Four-in-a-Row',
       question: 'Planning against a strategic opponent',
       backdrop: '/images/research/fourinarow-task.png',
@@ -86,7 +98,11 @@ export const researchAtlas = {
     {
       number: '04',
       slug: 'metacontrol',
+      // The figure shown beside each step of the chapter's scroll story (one per takeaway, then the finding).
+      story: ['/images/research/chess-metacontroller.png', '/images/research/chess-metacontroller.png', '/images/research/chess-metacontroller-frontier.png', '/images/research/chess-frontier.png'],
       theme: 'Metacontrol',
+      claim: 'Learning when to stop thinking, from the search tree itself.',
+      meta: 'In progress',
       subtitle: 'Metaplanning in Chess',
       question: 'Deciding when to stop planning',
       backdrop: '/images/research/chess-metacontroller.png',

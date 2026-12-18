@@ -20,3 +20,6 @@ export const artSrcset = (file) => {
   if (!file.startsWith('/images/art/') || !SIZED.has(stem)) return undefined
   return `/images/art/sized/${stem}-800.jpg 800w, /images/art/sized/${stem}-1600.jpg 1600w`
 }
+
+// Each work's own address on /art (for example /art#cerebellum), so a link can open it directly.
+export const artSlug = (item) => item.file.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase()
