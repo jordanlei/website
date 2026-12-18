@@ -1,10 +1,24 @@
 <script setup>
-defineProps({
+import { ref } from 'vue'
+
+const props = defineProps({
   items: {
     type: Array,
     required: true,
   },
+  alwaysOpen: Boolean,
 })
+
+// Progressive disclosure: each record shows its title, place and dates; the details open on click.
+// The first (current) record starts open.
+const open = ref(new Set(props.alwaysOpen ? props.items.map((_, index) => index) : (props.items.length ? [0] : [])))
+const toggle = (index) => {
+  const next = new Set(open.value)
+  if (next.has(index)) next.delete(index)
+  else next.add(index)
+  open.value = next
+}
+const hasMore = (item) => item.details?.length || item.actions?.length
 
 const metaParts = (item) => {
   return [
@@ -20,8 +34,15 @@ const metaParts = (item) => {
       v-for="(item, index) in items"
       :key="index"
       class="record"
+      :class="{ 'is-open': open.has(index) }"
     >
-      <div class="record-head">
+      <component
+        :is="hasMore(item) && !alwaysOpen ? 'button' : 'div'"
+        class="record-head"
+        :type="hasMore(item) && !alwaysOpen ? 'button' : null"
+        :aria-expanded="hasMore(item) && !alwaysOpen ? open.has(index) : null"
+        @click="hasMore(item) && !alwaysOpen && toggle(index)"
+      >
         <div
           v-if="item.image"
           class="record-mark"
@@ -46,43 +67,55 @@ const metaParts = (item) => {
           </h4>
           <h3>{{ item.title }}</h3>
         </div>
-      </div>
+        <span
+          v-if="hasMore(item) && !alwaysOpen"
+          class="record-toggle"
+          aria-hidden="true"
+        >+</span>
+      </component>
       <div
-        v-if="item.details?.length"
-        class="record-details"
+        v-if="hasMore(item)"
+        class="record-more"
       >
-        <ul>
-          <li
-            v-for="detail in item.details"
-            :key="typeof detail === 'string' ? detail : detail.text"
+        <div class="record-more-inner">
+          <div
+            v-if="item.details?.length"
+            class="record-details"
+          >
+            <ul>
+              <li
+                v-for="detail in item.details"
+                :key="typeof detail === 'string' ? detail : detail.text"
+              >
+                <a
+                  v-if="detail.href"
+                  :href="detail.href"
+                >
+                  {{ detail.text }}
+                </a>
+                <template v-else>
+                  {{ detail }}
+                </template>
+              </li>
+            </ul>
+          </div>
+          <div
+            v-if="item.actions?.length"
+            class="record-actions"
           >
             <a
-              v-if="detail.href"
-              :href="detail.href"
+              v-for="action in item.actions"
+              :key="action.label"
+              class="record-action"
+              :href="action.href"
+              :download="action.download || null"
+              :target="action.download ? null : '_blank'"
+              :rel="action.download ? null : 'noopener noreferrer'"
             >
-              {{ detail.text }}
+              {{ action.label }}
             </a>
-            <template v-else>
-              {{ detail }}
-            </template>
-          </li>
-        </ul>
-      </div>
-      <div
-        v-if="item.actions?.length"
-        class="record-actions"
-      >
-        <a
-          v-for="action in item.actions"
-          :key="action.label"
-          class="record-action"
-          :href="action.href"
-          :download="action.download || null"
-          :target="action.download ? null : '_blank'"
-          :rel="action.download ? null : 'noopener noreferrer'"
-        >
-          {{ action.label }}
-        </a>
+          </div>
+        </div>
       </div>
     </li>
   </ol>
@@ -95,4 +128,18 @@ const metaParts = (item) => {
 .record-details li::before { position: absolute; top: .78em; left: 0; width: .62rem; height: 1px; background: var(--signal-magenta); content: ''; }
 .record-details li + li { margin-top: .45rem; }
 .record-details a { color: var(--primary-blue); text-decoration: underline; }
+
+/* Progressive disclosure: the head is a button; details slide open (grid rows 0fr to 1fr) and fade in. */
+button.record-head { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.record-head { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.record-toggle { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid var(--rule); border-radius: 50%; color: var(--muted); font-size: 1.15rem; line-height: 1; transition: transform .6s var(--ease, ease), background .3s, color .3s; }
+button.record-head:hover .record-toggle { background: var(--hover-bg); color: var(--color); }
+.record.is-open .record-toggle { transform: rotate(45deg); }
+.record { gap: 0; }
+.record-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease, ease); }
+.record.is-open .record-more { grid-template-rows: 1fr; }
+.record-more-inner { display: grid; gap: 1rem; min-height: 0; overflow: hidden; opacity: 0; translate: 0 -6px; transition: opacity .45s ease, translate .6s var(--ease, ease); }
+.record-more-inner > :first-child { margin-top: 1rem; }
+.record.is-open .record-more-inner { opacity: 1; translate: 0 0; transition: opacity .6s ease .12s, translate .7s var(--ease, ease) .05s; }
+@media (prefers-reduced-motion: reduce) { .record-more, .record-more-inner, .record-toggle { transition: none; } }
 </style>

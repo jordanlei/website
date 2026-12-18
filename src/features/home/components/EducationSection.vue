@@ -19,7 +19,10 @@ import SectionHeading from '../../../shared/components/SectionHeading.vue'
           :show-icon="false"
         />
       </div>
-      <CardList :items="education" />
+      <CardList
+        :items="education"
+        always-open
+      />
     </div>
   </section>
 </template>

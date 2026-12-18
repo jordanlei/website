@@ -1,4 +1,4 @@
-.banner { width: min(1120px, 100%); margin: 0 auto; padding: 5.5rem 2rem 3.5rem; min-height: 30vh; z-index: 2; }
+.banner { width: min(var(--page-max), 100%); margin: 0 auto; padding: var(--space-5) var(--page-gutter) 3.5rem; min-height: 30vh; z-index: 2; }
 .layer { position: fixed; top: calc(-10vh - 100px); width: 140%; height: 170vh; z-index: -1; pointer-events: none; }
 .layer-one { margin-left: 40px; } .layer-two { margin-left: 50px; } .layer-three { margin-left: 60px; }
 .screen { display: block; mix-blend-mode: multiply; opacity: 1; }

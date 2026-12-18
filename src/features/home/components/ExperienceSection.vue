@@ -17,7 +17,10 @@ import SectionHeading from '../../../shared/components/SectionHeading.vue'
           label="Download CV"
         />
       </div>
-      <CardList :items="experience" />
+      <CardList
+        :items="experience"
+        always-open
+      />
     </div>
   </section>
 </template>

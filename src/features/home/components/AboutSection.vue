@@ -1,7 +1,7 @@
 <script setup>
 import ExternalLink from '../../../shared/components/ExternalLink.vue'
 import SectionHeading from '../../../shared/components/SectionHeading.vue'
-import { featuredArt } from '../../../content/art'
+import { artSrcset, featuredArt } from '../../../content/art'
 </script>
 
 <template>
@@ -40,6 +40,8 @@ import { featuredArt } from '../../../content/art'
         <figure class="about-plate">
           <img
             :src="featuredArt.displayFile || featuredArt.file"
+            :srcset="artSrcset(featuredArt.displayFile || featuredArt.file)"
+            sizes="(max-width: 700px) 80vw, 360px"
             :alt="featuredArt.caption"
           >
           <figcaption>{{ featuredArt.caption }} / {{ featuredArt.subcaption }}</figcaption>

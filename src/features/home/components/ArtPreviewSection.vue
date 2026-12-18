@@ -1,7 +1,7 @@
 <script setup>
 import FilmFeature from '../../../shared/components/FilmFeature.vue'
 import SectionHeading from '../../../shared/components/SectionHeading.vue'
-import { artRows } from '../../../content/art'
+import { artRows, artSrcset } from '../../../content/art'
 
 const previewArt = artRows.flat().slice(0, 7)
 const workCount = artRows.flat().length
@@ -24,6 +24,8 @@ const bandArt = artRows.flat()[8]
       <div class="mobile-art-band">
         <img
           :src="bandArt.displayFile || bandArt.file"
+          :srcset="artSrcset(bandArt.displayFile || bandArt.file)"
+          sizes="(max-width: 700px) 80vw, 360px"
           alt=""
         >
       </div>
@@ -53,6 +55,8 @@ const bandArt = artRows.flat()[8]
           <figure>
             <img
               :src="work.displayFile || work.file"
+              :srcset="artSrcset(work.displayFile || work.file)"
+              sizes="(max-width: 700px) 80vw, 360px"
               :alt="work.caption"
             >
             <figcaption>

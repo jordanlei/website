@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
+import { artSrcset } from '../../content/art'
 
 const props = defineProps({
   images: {
@@ -18,8 +19,8 @@ const getRowItems = (row) => {
     const width = (i.width / i.height / denom) * (98 - props.padding);
     return {
       ...i,
-      computedWidth: `${width}vw`,
-      computedHeight: `${(width / i.width) * i.height}vw`
+      computedWidth: `${width}%`,
+      aspectRatio: `${i.width} / ${i.height}`
     }
   })
 }
@@ -77,7 +78,7 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
         v-for="item in getRowItems(row)"
         :key="item.file"
         class="image-container"
-        :style="{ width: item.computedWidth, height: item.computedHeight }"
+        :style="{ width: item.computedWidth, aspectRatio: item.aspectRatio }"
       >
         <button
           type="button"
@@ -87,6 +88,8 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
         >
           <img
             :src="item.file"
+            :srcset="artSrcset(item.file)"
+            :sizes="item.computedWidth"
             :alt="item.caption"
             class="gallery-image"
             loading="lazy"
@@ -163,12 +166,9 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
   margin-bottom: 3.5rem;
 }
 
-.image-container {
-  position: relative;
-  overflow: visible;
-}
+.image-container { position: relative; overflow: visible; display: grid; grid-template-rows: 1fr auto; min-width: 0; }
 
-.image-frame { display: block; width: 100%; height: calc(100% - 3.8rem); padding: 0; overflow: hidden; border: 0; background: var(--paper-deep); cursor: zoom-in; }
+.image-frame { display: block; width: 100%; aspect-ratio: inherit; padding: 0; overflow: hidden; border: 0; background: var(--paper-deep); cursor: zoom-in; }
 
 .gallery-image {
   width: 100%;
@@ -178,7 +178,7 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
   transition: transform .3s ease;
 }
 
-.image-caption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }.image-caption h3, .image-caption p { margin: 0; font-family: var(--mono-font); font-size: .94rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }.image-caption p { color: var(--muted); white-space: nowrap; }.image-container:hover .gallery-image { transform: scale(1.035); }
+.image-caption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-top: .55rem; border-top: 1px solid var(--rule); }.image-caption h3, .image-caption p { margin: 0; font-family: var(--mono-font); font-size: .78rem; font-weight: 500; letter-spacing: .035em; line-height: 1.4; text-transform: uppercase; }.image-caption p { color: var(--muted); white-space: nowrap; }.image-container:hover .gallery-image { transform: scale(1.035); }
 
 .viewer { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; background: rgba(18, 26, 28, .985); }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + .5rem) 1rem .5rem 1.25rem; }
@@ -195,5 +195,5 @@ onUnmounted(() => document.documentElement.classList.remove('sheet-open'))
 .viewer-enter-active, .viewer-leave-active { transition: opacity .25s ease; }
 .viewer-enter-from, .viewer-leave-to { opacity: 0; }
 
-@media (max-width: 768px) { .gallery-row { margin-bottom: 2.25rem; }.image-caption { display: block; }.image-caption h3, .image-caption p { font-size: .76rem; }.image-caption p { margin-top: .25rem; }.image-frame { height: calc(100% - 4.5rem); border-radius: var(--m-radius); }.image-container:hover .gallery-image { transform: none; }.image-frame:active .gallery-image { transform: scale(.98); } }
+@media (max-width: 768px) { .gallery-row { margin-bottom: 2.25rem; }.image-caption { display: block; }.image-caption h3, .image-caption p { font-size: .76rem; }.image-caption p { margin-top: .25rem; }.image-frame { border-radius: var(--m-radius); }.image-container:hover .gallery-image { transform: none; }.image-frame:active .gallery-image { transform: scale(.98); } }
 </style>

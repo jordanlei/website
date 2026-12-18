@@ -26,6 +26,7 @@ export const researchAtlas = {
       resources: [
         { href: 'https://www.nature.com/articles/s41467-026-72146-9', label: 'Nature Communications' },
       ],
+      badges: [{ label: 'Nat. Commun. 2026', href: 'https://www.nature.com/articles/s41467-026-72146-9' }],
     },
     {
       number: '02',
@@ -50,6 +51,10 @@ export const researchAtlas = {
       taskDemo: true,
       resources: [
         { href: 'https://www.nature.com/articles/s41467-026-78023-9', label: 'Nature Communications' },
+      ],
+      badges: [
+        { label: 'Nat. Commun. 2026', href: 'https://www.nature.com/articles/s41467-026-78023-9' },
+        { label: 'TiCS spotlight', href: 'https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00260-3', quiet: true },
       ],
     },
     {
