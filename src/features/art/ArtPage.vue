@@ -41,7 +41,7 @@ const rail = [
       </section>
       <section
         id="film"
-        class="wrap film"
+        class="wrap film-section"
         aria-labelledby="film-heading"
       >
         <h2 id="film-heading">
@@ -58,6 +58,6 @@ const rail = [
 .intro { padding-top: clamp(48px, 7vw, 96px); padding-bottom: 40px; }
 h1 { margin: 0 0 14px; color: #fff; font-family: var(--serif); font-size: clamp(44px, 6vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
 .intro p { max-width: 36em; color: var(--night-soft); font-size: 18px; }
-.film { padding-top: 40px; padding-bottom: clamp(56px, 8vw, 104px); scroll-margin-top: 80px; }
-.film h2 { margin-bottom: 20px; color: #fff; }
+.film-section { padding-top: 40px; padding-bottom: clamp(56px, 8vw, 104px); scroll-margin-top: 80px; }
+.film-section h2 { margin-bottom: 20px; color: #fff; }
 </style>

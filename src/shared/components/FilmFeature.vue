@@ -118,10 +118,11 @@ onBeforeUnmount(() => player?.destroy())
 .film-more a::after { content: "↗"; margin-left: .3em; }
 .film-more a:hover { color: #c8c5f6; text-decoration: none; }
 .film-more { pointer-events: auto; }
+/* On a phone the credits don't fit over a 16:9 still, so they sit under it instead. */
 @media (max-width: 700px) {
   .film { border-radius: var(--m-radius); }
-  .film-still { border-radius: calc(var(--m-radius) - 6px); }
-  .film-copy { padding: 1rem; }
+  .film-copy { position: static; padding: 1rem 1rem .5rem; background: #000; text-shadow: none; }
+  .film.is-playing .film-copy { opacity: 1; }
   .film-copy .film-eyebrow { font-size: .72rem; }
   .film-title { font-size: 1.3rem; }
   .film-copy .film-logline { font-size: 1.1rem; }
