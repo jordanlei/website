@@ -111,6 +111,22 @@ const extraBadges = computed(() => chapter.value.badges || [])
         />
       </section>
 
+      <!-- Press: one pull-quote from coverage of the paper, closing the chapter before "Next project". -->
+      <section
+        v-if="chapter.press"
+        class="wrap press"
+      >
+        <a
+          :href="chapter.press.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="meta">In the press · {{ chapter.press.outlet }} · {{ chapter.press.date }}</span>
+          <blockquote>{{ chapter.press.quote }}</blockquote>
+          <span class="source">From “{{ chapter.press.headline }},” {{ chapter.press.column }} ↗</span>
+        </a>
+      </section>
+
       <nav class="wrap next">
         <router-link :to="`/research/${next.slug}`">
           <span class="meta">Next project · {{ next.theme }}</span>
@@ -147,6 +163,11 @@ h1 { margin: 12px 0 18px; font-family: var(--serif); font-size: var(--fs-claim);
   --research-scatter-axis: 22px;
   --research-scatter-label: 20px;
 }
+.press { padding-top: clamp(48px, 6vw, 80px); }
+.press a { display: block; max-width: 46em; padding-left: 20px; border-left: 3px solid var(--accent); color: var(--ink); text-decoration: none; }
+.press blockquote { margin: 10px 0 12px; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); font-style: italic; line-height: 1.25; letter-spacing: -.015em; }
+.press .source { color: var(--soft); font-size: var(--fs-ui); }
+.press a:hover .source { color: var(--accent); }
 .next { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
 .next a { display: grid; gap: 6px; padding: 28px; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; transition: box-shadow .2s; }
 .next a:hover { box-shadow: 0 0 0 1px var(--ink); text-decoration: none; }

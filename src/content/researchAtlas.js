@@ -52,7 +52,19 @@ export const researchAtlas = {
       ],
       dynamicFigure: 'stochasticity',
       resources: [{ href: 'https://www.nature.com/articles/s41467-026-78023-9', label: 'Nature Communications' }],
-      badges: [{ label: 'TiCS spotlight', href: 'https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00260-3' }],
+      badges: [
+        { label: 'TiCS spotlight', href: 'https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00260-3' },
+        { label: 'WSJ feature', href: 'https://www.wsj.com/finance/investing/up-down-up-dont-let-this-manic-stock-market-drive-you-crazy-a8692607' },
+      ],
+      // The Intelligent Investor (WSJ), Dec. 18, 2026; quoted verbatim.
+      press: {
+        outlet: 'The Wall Street Journal',
+        column: 'The Intelligent Investor',
+        date: 'Dec. 18, 2026',
+        headline: 'Up, Down, Up! Don’t Let This Manic Stock Market Drive You Crazy',
+        quote: 'It’s as if we feel that thinking harder about what to do is “not worth it” when a situation seems unpredictable.',
+        href: 'https://www.wsj.com/finance/investing/up-down-up-dont-let-this-manic-stock-market-drive-you-crazy-a8692607',
+      },
     },
     {
       slug: 'opponents',
