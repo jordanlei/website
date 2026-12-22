@@ -54,10 +54,11 @@ watch(() => props.dark, setThemeColor)
           class="nav"
           aria-label="Site"
         >
-          <router-link
+          <component
+            :is="item.external ? 'a' : 'router-link'"
             v-for="item in navigationItems"
             :key="item.to"
-            :to="item.to"
+            v-bind="item.external ? { href: item.to } : { to: item.to }"
             :class="{ dest: item.destination }"
           >
             {{ item.label }}<span
@@ -65,7 +66,7 @@ watch(() => props.dark, setThemeColor)
               aria-hidden="true"
               class="go"
             >↗</span>
-          </router-link>
+          </component>
         </nav>
       </template>
       <template v-else>
