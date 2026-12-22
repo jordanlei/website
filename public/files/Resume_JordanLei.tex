@@ -1,0 +1,94 @@
+% One-page resume. Build with xelatex (uses the system Helvetica). The full CV is cv.tex.
+\documentclass[10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Helvetica}
+\usepackage[letterpaper, top=0.4in, bottom=0.35in, left=0.5in, right=0.5in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{teal}{HTML}{2E86A6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\Large}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{0.3em}{-0.1em}
+
+\setlist[itemize,1]{label=\textbullet, leftmargin=1.4em, topsep=0.1em, itemsep=0.05em, parsep=0pt}
+\setlist[itemize,2]{label=\scriptsize$\blacklozenge$, leftmargin=1.4em, topsep=0.05em, itemsep=0.02em, parsep=0pt}
+\usepackage{amssymb}
+
+\newcommand{\link}[2]{\href{#1}{\color{teal}\underline{#2}}}
+% \role{Organization}{dates}{title}{place}{teal one-line summary}
+\newcommand{\role}[5]{%
+  \vspace{0.2em}%
+  \textbf{#1}\hfill\textbf{#2}\\
+  \textit{#3}\hfill\textit{#4}\\
+  {\color{teal}\textbf{#5}}\par
+}
+
+\begin{document}
+\fontsize{9.6}{11.4}\selectfont
+\raggedright
+
+{\fontsize{30}{32}\selectfont\color{teal} Jordan Lei}\\[0.25em]
+\link{mailto:jordanlei.work@gmail.com}{jordanlei.work@gmail.com} | \link{https://jordanlei.com}{jordanlei.com} | \link{https://github.com/jordanlei}{Github} | \link{https://scholar.google.com/citations?user=GRnnNBYAAAAJ&hl=en}{Google Scholar} | (503) 516 5516
+
+\section{Experience}
+
+\role{Columbia University}{Oct 2026 -- Present}{Postdoctoral Researcher - Wolpert and Stachenfeld Labs, Zuckerman Institute}{New York, NY}{Modeling how people learn what actions an environment affords and use them to plan}
+\begin{itemize}
+  \item Combining behavioral experiments with computational and reinforcement-learning models of goal-directed planning. Simons Collaboration on Ecological Neuroscience (SCENE); NIH/NINDS Sensorimotor Control T32 trainee.
+\end{itemize}
+
+\role{New York University}{Aug 2021 -- Aug 2026}{Neuroscience PhD - Ma Lab}{New York, NY}{Modeling complex planning in humans and animals with reinforcement learning and deep learning}
+\begin{itemize}
+  \item \textbf{How does stochasticity affect planning effort?} Designed and analyzed three online experiments end-to-end, with computational models of how people adapt planning under uncertainty. Planning effort decreases as stochasticity increases.
+  \begin{itemize}
+    \item \textbf{Lei, J.}, Olieslagers, J., Arfaei, N., Lin, D. X., Ma, W. J. (2026). Environmental stochasticity reduces human planning effort. \textit{Nature Communications}. \textbf{Featured in \textit{The Wall Street Journal} (The Intelligent Investor, Dec. 2026).}
+    \item \textbf{Lei, J.}, \& Ma, W. J. (2024). Uncertainty affects planning effort, but not plans. In \textit{Proceedings of the Annual Meeting of the Cognitive Science Society} (Vol. 46).
+  \end{itemize}
+  \item \textbf{How do nonhuman primates plan strategically?} With the Lee Lab (Johns Hopkins), modeled how monkeys plan in a Four-in-a-Row game, jointly analyzing choices, gaze, and frontostriatal recordings. Key finding: evidence for feature-based tree search over myopic choice.
+  \begin{itemize}
+    \item \textbf{Lei J.}, Park M.-Y., Oemisch M., Liang H., van Opheusden B., Osborne K., Mittler D., Lee D., Ma W.J., Choice and Deliberation in a Strategic Planning Game in Monkeys, \textbf{Contributed Talk at RLDM 2025.}
+    \item Park M.-Y., \textbf{Lei J.}, Oemisch M., Liang H., van Opheusden B., Ma W.J., Lee D., Multiplexing of Value Signals in the Primate Frontostriatal Network during a Strategy Board Game, Poster presented at SfN 2024.
+  \end{itemize}
+  \item Awards: 2023 Training Program in Computational Neuroscience Grant, 2021 Henry M. MacCracken Fellowship
+\end{itemize}
+
+\role{Point72 Asset Management}{May 2025 -- July 2025}{Quantitative Research Intern}{New York, NY}{Building behavioral models of portfolio manager skill and cognitive biases}
+\begin{itemize}
+  \item Built statistical models to evaluate PM performance, uncover systematic cognitive biases (e.g. disposition asymmetry) and optimize signals for alpha generation
+  \item Proposed and implemented Elo scoring to rank PMs, enabling sector specific and market group specific assessments for reliability and scalability: \textbf{\$180M GMV improvement} and \textbf{4bps Sharpe increase} in backdated simulations from 2017-2023
+\end{itemize}
+
+\role{University of Pennsylvania}{May 2020 -- May 2021}{Research Assistant - Kording Lab}{Philadelphia, PA}{Developing neurobiologically inspired computer vision models of object-based attention}
+\begin{itemize}
+  \item Incorporated convolutions, recurrence, encoder-decoder architectures, and custom loss functions to build a model that replicates key features of biological attention, including lateral connectivity, scene segmentation, and inhibition of return.
+  \begin{itemize}
+    \item Salehi, S., \textbf{Lei, J.}, Benjamin, A. S., Müller, K. R., \& Körding, K. P. (2026). Modeling Attention and Binding in the Brain through Bidirectional Recurrent Gating. \textit{Nature Communications}, 17, 4072.
+  \end{itemize}
+\end{itemize}
+
+\section{Education}
+\vspace{0.3em}
+\textbf{New York University | GPA: 3.9/4.0}\hfill\textbf{Aug 2026}\\
+\textit{PhD, Neuroscience;} Thesis: ``Computational Cognitive Models of Adaptive Planning'', Advisor: Wei Ji Ma\par\vspace{0.15em}
+\textbf{University of Pennsylvania | GPA: 4.0/4.0, Summa Cum Laude}\hfill\textbf{May 2021}\\
+\textit{MSE, Computer Science}; Thesis: ``Object-Based Attention Through Internal Gating'', Advisor: Konrad Kording\par\vspace{0.15em}
+\textbf{University of Pennsylvania | GPA: 3.9/4.0, Summa Cum Laude}\hfill\textbf{May 2020}\\
+\textit{BS in Engineering, Computer Science, School of Engineering and Applied Sciences}\\
+\textit{BS in Economics, Operations/Information/Decisions, The Wharton School}\\
+Jerome Fisher Program in Management and Technology (M\&T), National Merit Scholar
+
+\section{Skills \& Interests}
+\begin{itemize}
+  \item \textbf{Skills:} Deep Learning, Reinforcement Learning, Computer Vision (CNNs, Autoencoders), Language Models (RNNs, Transformers), Generative Models, Neuroscience, Cognitive Science, Bayesian Modeling \& Optimization, Reasoning/Planning Models
+  \item \textbf{Computer Languages:} Python (PyTorch, TensorFlow, Keras), MATLAB, Java, C/C++, JavaScript (React)
+  \item \textbf{Interests:} Life drawing at museums, community organizing (co-President of student council, lead web designer for \textit{Growing Up in Science}), podcasts (favorites: \textit{Dear Hank \& John, SciShow Tangents}), running, competitive swimming
+\end{itemize}
+
+\end{document}
