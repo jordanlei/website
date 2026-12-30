@@ -31,8 +31,9 @@ const router = createRouter({
   scrollBehavior(to, from, saved) {
     if (saved) return saved
     // On /art a hash names a single work, which the gallery opens itself.
-    if (to.hash && to.name === 'art' && to.hash !== '#film') return { top: 0 }
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    if (to.hash && to.name === 'art' && !['#film', '#shop'].includes(to.hash)) return { top: 0 }
+    // Film and Shop stop below the header, so their headings aren't hidden behind it.
+    if (to.hash) return { el: to.hash, top: to.name === 'art' ? 60 : 0, behavior: 'smooth' }
     return { top: 0 }
   },
 })

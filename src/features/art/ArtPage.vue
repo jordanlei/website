@@ -3,12 +3,14 @@ import { artRows } from '../../content/art'
 import FilmFeature from '../../shared/components/FilmFeature.vue'
 import Gallery from '../../shared/components/Gallery.vue'
 import Layout from '../../shared/components/Layout.vue'
+import ShopSection from './ShopSection.vue'
 
 const workCount = artRows.flat().length
 // /art is a gallery with the lights down: its own header, its own dark ground.
 const rail = [
-  { to: '/art', label: 'Paintings', match: (r) => r.path === '/art' && r.hash !== '#film' },
+  { to: '/art', label: 'Paintings', match: (r) => r.path === '/art' && !['#film', '#shop'].includes(r.hash) },
   { to: '/art#film', label: 'Film', match: (r) => r.hash === '#film' },
+  { to: '/art#shop', label: 'Shop', match: (r) => r.hash === '#shop' },
 ]
 </script>
 
@@ -41,6 +43,16 @@ const rail = [
           Film
         </h2>
         <FilmFeature />
+      </section>
+      <section
+        id="shop"
+        class="wrap film-section"
+        aria-labelledby="shop-heading"
+      >
+        <h2 id="shop-heading">
+          Shop
+        </h2>
+        <ShopSection />
       </section>
     </div>
   </Layout>

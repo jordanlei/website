@@ -132,6 +132,8 @@ watch(() => props.dark, setThemeColor)
 .dark .rail a { color: var(--night-soft); }
 .dark .rail a.on { color: #fff; background: #2a2e33; box-shadow: none; }
 
+/* Between a phone and a laptop, only the places to go fit beside the name. */
+@media (max-width: 900px) { .nav a:not(.dest) { display: none; } }
 @media (max-width: 760px) {
   /* On a phone the bar is solid, so the page never shows through it while scrolling. */
   .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -142,10 +144,19 @@ watch(() => props.dark, setThemeColor)
      It sits over the header's own (same-colored) top padding, so it never shows. */
   .notch { display: block; position: fixed; top: 0; right: 0; left: 0; z-index: 101; height: max(env(safe-area-inset-top), 12px); background: var(--bg); pointer-events: none; }
   .dark .notch { background: var(--night); }
-  .nav a:not(.dest) { display: none; }
+  /* Four places to go beside the name: the arrows give way so they all fit. */
+  .nav { gap: 0; margin-right: -7px; }
+  .nav a { padding: 12px 7px; }
+  .nav .go { display: none; }
   .esc { display: none; }
   .chapter .here { display: none; }
-  .bar { position: relative; z-index: 102; gap: 12px; }
+  .bar { position: relative; z-index: 102; gap: 8px; }
+}
+@media (max-width: 380px) {
+  .bar { gap: 4px; }
+  .name { font-size: 18px; }
+  .nav { margin-right: -4px; }
+  .nav a { padding: 12px 4px; font-size: 13px; }
 }
 @media (hover: none) { .esc { display: none; } }
 </style>

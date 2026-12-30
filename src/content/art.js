@@ -13,7 +13,7 @@ export const featuredArt = artRows[6][0]
 
 // Web sizes made by scripts/art-sizes.py (weave and glare tamed, so no moire when scaled down).
 // The full file stays for the full-screen viewer.
-const SIZED = new Set(['axolotlfisherman', 'birdsofny', 'cascais', 'cerebellum', 'hippocampus', 'johnsoanesmuseum', 'niagarafalls-oil', 'oregoncoast-acrylic', 'oregoncoast-oil', 'peacocks', 'purkinje-studio', 'rome', 'spacedout', 'triptych-cranes', 'triptych-peacocks', 'triptych-tiger'])
+const SIZED = new Set(['axolotlfisherman', 'birdsofny', 'cascais', 'cerebellum', 'ganglion', 'hippocampus', 'johnsoanesmuseum', 'niagarafalls-oil', 'oregoncoast-acrylic', 'oregoncoast-oil', 'peacocks', 'purkinje-studio', 'pyramidalcell', 'rome', 'spacedout', 'spinalcord', 'triptych-cranes', 'triptych-peacocks', 'triptych-tiger', 'trevi'])
 export const artSrcset = (file) => {
   const stem = file.split('/').pop().replace(/\.[^.]+$/, '')
   if (!file.startsWith('/images/art/') || !SIZED.has(stem)) return undefined

@@ -6,8 +6,9 @@ screen's pixels and shows as moire. Here each canvas photo first loses its glint
 (a 3 px median, 5 px for the two with heavy glare) and is then blurred just enough that the weave sits below the
 new size's resolution, before a Lanczos resize. Digital works are only resized.
 
-Run: python3 scripts/art-sizes.py   (needs Pillow)
+Run: python3 scripts/art-sizes.py   (needs Pillow; add file names to do only those)
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageFilter, ImageOps
 
@@ -17,13 +18,13 @@ WIDTHS = (800, 1600)
 # Photographs of physical canvas or gold leaf (weave and glare to tame).
 CANVAS = {'triptych-peacocks.jpg', 'triptych-tiger.jpg', 'triptych-cranes.jpg', 'rome.jpg', 'oregoncoast-acrylic.jpg',
           'oregoncoast-oil.jpg', 'niagarafalls-oil.jpg', 'cascais.jpeg', 'cerebellum.JPG', 'purkinje-studio.jpg',
-          'hippocampus.JPG'}
+          'hippocampus.JPG', 'pyramidalcell.JPG', 'ganglion.JPG', 'spinalcord.JPG'}
 # Photos with heavy glare on the paint get a wider median.
 GLARE = {'niagarafalls-oil.jpg', 'oregoncoast-oil.jpg'}
-OTHER = {'johnsoanesmuseum.jpeg', 'spacedout.jpeg', 'peacocks.jpeg', 'axolotlfisherman.jpeg', 'birdsofny.jpeg'}
+OTHER = {'johnsoanesmuseum.jpeg', 'spacedout.jpeg', 'peacocks.jpeg', 'axolotlfisherman.jpeg', 'birdsofny.jpeg', 'trevi.jpg'}
 
 OUT.mkdir(exist_ok=True)
-for name in sorted(CANVAS | OTHER):
+for name in sys.argv[1:] or sorted(CANVAS | OTHER):
     src = ImageOps.exif_transpose(Image.open(ART / name)).convert('RGB')
     if name in CANVAS:
         src = src.filter(ImageFilter.MedianFilter(5 if name in GLARE else 3))

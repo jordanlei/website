@@ -48,6 +48,7 @@ public/
 - Navigation lives in `src/content/navigation.js`.
 - Hero imagery and social links live in `src/content/profile.js`.
 - Research, education, experience, and artwork live in their corresponding files under `src/content/`.
+- What's for sale (the Shop at the end of `/art`) lives in `src/content/shop.js`.
 - Add new artwork to `public/images/art/`, then add its metadata to `src/content/art.js`.
 - Use `displayFile` in `src/content/art.js` when a homepage preview should use an optimized derivative while the archive keeps the original image.
 
